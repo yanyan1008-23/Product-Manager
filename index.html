@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andrea · 跨境产品负责人作品集</title>
+<style>
+
+:root{
+  --ink:#111a2e;
+  --muted:#6b7688;
+  --blue:#3b5bff;
+  --blue-d:#1e3ae8;
+  --blue-l:#eef2ff;
+  --violet:#7c3aed;
+  --cyan:#0891b2;
+  --amber:#f59e0b;
+  --rose:#e11d48;
+  --cream:#f7f9fc;
+  --paper:#fff;
+  --line:#e5eaf2;
+  --dark:#0c1426;
+  --dark-2:#121e38;
+  --dark-line:#273654;
+  --shadow:0 14px 40px -18px rgba(17,26,46,.25);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#dfe5f0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.page{max-width:100%;margin:0 auto;background:var(--paper);overflow:hidden}
+
+/* 顶部品牌条 */
+.wf-note{background:linear-gradient(90deg,#0c1426,#16264a 58%,#0c1426);color:#b9c6dd;padding:11px 30px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;letter-spacing:.03em}
+.wf-note b{color:#fff;font-weight:850}
+.wf-legend{display:flex;gap:16px;flex-wrap:wrap}
+.wf-legend span{display:inline-flex;align-items:center;gap:6px}
+.wf-legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.lg-gray{background:linear-gradient(135deg,#7c3aed,#3b5bff)}
+.lg-blue{background:linear-gradient(135deg,#f59e0b,#e11d48)}
+.lg-dark{background:#0a1020;border:1px solid #334155}
+
+/* 导航 */
+nav{position:sticky;top:0;z-index:50;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:15px;letter-spacing:-.01em}
+.brand .mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 6px 14px -5px rgba(59,91,255,.7)}
+.brand small{display:block;font-size:9px;font-weight:700;color:var(--muted);letter-spacing:.08em}
+.nav-links{display:flex;gap:3px;align-items:center;flex-wrap:wrap;font-size:11px;font-weight:700;color:#4b5568}
+.nav-links a{padding:7px 11px;border-radius:999px;transition:.2s}
+.nav-links a:hover{color:var(--blue);background:var(--blue-l)}
+.nav-links a.active{background:var(--blue-l);color:var(--blue)}
+.nav-sub{position:relative;display:flex;flex-direction:column;align-items:center}
+.nav-sub>a.main{padding:7px 11px;border-radius:999px;transition:.2s}
+.nav-sub>a.main:hover{color:var(--blue);background:var(--blue-l)}
+.nav-sub .sub{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);flex-direction:column;gap:2px;background:#fff;border:1px solid var(--dark-line);border-radius:12px;padding:6px;box-shadow:0 14px 30px -16px rgba(17,26,46,.5);white-space:nowrap;z-index:30}
+.nav-sub:hover .sub,.nav-sub:focus-within .sub{display:flex}
+.nav-sub .sub a{padding:6px 12px;font-size:10px;font-weight:700;color:var(--muted)}
+.nav-sub .sub a:hover{color:var(--blue);background:var(--blue-l)}
+.nav-cta{background:linear-gradient(135deg,var(--ink),#243a66);color:#fff;padding:9px 17px;border-radius:999px;font-size:11px;font-weight:800;box-shadow:0 8px 18px -8px rgba(17,26,46,.7);transition:.2s}
+.nav-cta:hover{transform:translateY(-2px)}
+
+/* 通用 */
+section{padding:76px 64px;position:relative}
+.label{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:850;letter-spacing:.14em;color:var(--blue);text-transform:uppercase;margin-bottom:14px}
+.label::before{content:"";width:24px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--violet));display:block}
+h2{font-size:36px;line-height:1.25;letter-spacing:-.035em;margin:0 0 8px;font-weight:900}
+.sub-en{color:var(--blue);font-size:13px;font-weight:800;margin:0 0 12px}
+.sec-desc{color:var(--muted);font-size:12px;max-width:680px;margin:0 0 36px}
+.blue{color:var(--blue)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -20px rgba(17,26,46,.28);border-color:#cfd9f5}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--blue-l);color:var(--blue);font-size:10px;font-weight:850;padding:5px 12px}
+.pill.gray{background:#f1f4f9;color:#67748c}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:11px;padding:11px 21px;font-size:12px;font-weight:850;transition:.22s}
+.btn.primary{background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;box-shadow:0 10px 22px -8px rgba(59,91,255,.7)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px -8px rgba(59,91,255,.75)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:#fff}
+.btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.sm{padding:8px 15px;font-size:10px;border-radius:9px}
+
+/* 内容排版 */
+.copy{font-size:12px;line-height:1.85;color:#546074;margin:0 0 10px}
+.copy:last-child{margin-bottom:0}
+.copy strong{color:var(--ink)}
+.copy .hl{color:var(--blue);font-weight:850}
+.case-line{display:grid;grid-template-columns:46px 1fr;gap:10px;font-size:11.5px;line-height:1.8;color:#546074;margin:9px 0}
+.case-line b{color:var(--blue);background:var(--blue-l);font-size:10px;font-weight:850;letter-spacing:.04em;white-space:nowrap;padding:1px 7px;border-radius:6px}
+.note{font-size:10px;color:var(--muted);line-height:1.75;margin:16px 0 0}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#64708a;border-bottom:1px dashed var(--line);padding:5px 0}
+.kv b{color:var(--ink)}
+.subhead{display:flex;align-items:center;gap:11px;font-size:16px;font-weight:900;letter-spacing:-.015em;margin:42px 0 18px;flex-wrap:wrap}
+.subhead::before{content:"";width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,var(--blue),var(--violet));display:block;flex:0 0 auto;box-shadow:0 5px 12px -5px rgba(59,91,255,.7)}
+.subhead span{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:0}
+.mini-card ul,.value-card ul{margin:0 0 12px;padding-left:16px;font-size:10.5px;color:#64708a;line-height:1.75}
+.mini-card li,.value-card li{margin-bottom:5px}
+.time-item ul{margin:0;padding-left:15px;font-size:10.5px;color:#aab6cd;line-height:1.8}
+.time-item li{margin-bottom:6px}
+.time-item li::marker{color:#7ea0ff}
+.dark .note{color:#96a3bd}
+.avatar{display:block;width:100%;height:auto;border-radius:12px}
+.bar-block{border:1px solid var(--line);border-radius:16px;padding:19px 22px;background:#fff;margin-top:14px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+.bar-block.dark{background:linear-gradient(120deg,#0f172a,#1e293b);border-color:#1e293b;color:#fff}
+.bar-block .body{flex:1;min-width:260px}
+.bar-block h4{font-size:14px;margin:0 0 6px;font-weight:850}
+.bar-block p{font-size:11px;color:var(--muted);margin:0;line-height:1.7}
+.bar-block.dark p{color:#bac6dd}
+.link{color:var(--blue);font-size:10px;font-weight:850;white-space:nowrap}
+.bar-block.dark .link{color:#93b4ff}
+.link:hover{text-decoration:underline}
+
+/* 图标视觉块（替代线框占位） */
+.visual{position:relative;min-height:150px;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:14px;background:linear-gradient(135deg,#eef2ff,#dfe7ff);isolation:isolate;transition:transform .3s ease}
+.work-card:hover .visual{transform:scale(1.02)}
+.visual::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(59,91,255,.22) 1px,transparent 1px);background-size:13px 13px;opacity:.55}
+.visual::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.7);right:-45px;top:-55px}
+.visual svg{width:46px;height:46px;color:var(--blue);position:relative;z-index:1;stroke-width:1.7;filter:drop-shadow(0 6px 12px rgba(59,91,255,.25))}
+.visual-n{position:absolute;left:13px;bottom:2px;font-size:38px;font-weight:900;letter-spacing:-.06em;color:rgba(59,91,255,.16);z-index:1;line-height:1}
+.visual.v2{background:linear-gradient(135deg,#f5f3ff,#ede9fe)}
+.visual.v2::before{background-image:radial-gradient(rgba(124,58,237,.22) 1px,transparent 1px)}
+.visual.v2 svg{color:var(--violet);filter:drop-shadow(0 6px 12px rgba(124,58,237,.25))}
+.visual.v2 .visual-n{color:rgba(124,58,237,.16)}
+.visual.v3{background:linear-gradient(135deg,#ecfeff,#d5f5fa)}
+.visual.v3::before{background-image:radial-gradient(rgba(8,145,178,.22) 1px,transparent 1px)}
+.visual.v3 svg{color:var(--cyan);filter:drop-shadow(0 6px 12px rgba(8,145,178,.25))}
+.visual.v3 .visual-n{color:rgba(8,145,178,.16)}
+
+/* 滚动淡入 */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}}
+
+/* 联系方式弹窗 */
+.modal-mask{display:none;position:fixed;inset:0;background:rgba(9,14,28,.75);backdrop-filter:blur(6px);z-index:200;align-items:center;justify-content:center;padding:20px}
+.modal-mask.open{display:flex}
+.modal{background:#fff;border-radius:20px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(9,14,28,.4);max-width:440px;width:100%;padding:28px;position:relative}
+.modal h3{font-size:20px;margin:0 0 6px;letter-spacing:-.02em;font-weight:900}
+.modal .modal-sub{font-size:11px;color:var(--muted);margin:0 0 20px}
+.modal-close{position:absolute;right:14px;top:12px;width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:18px;font-weight:800;line-height:1;cursor:pointer;color:var(--muted)}
+.modal-body{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:start}
+.qr-box{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;text-align:center}
+.qr-box svg{width:100%;height:auto;display:block}
+.qr-box small{display:block;font-size:9px;color:var(--muted);margin-top:6px;line-height:1.5}
+.contact-list{display:flex;flex-direction:column;gap:14px}
+.contact-item b{display:block;font-size:10px;color:var(--muted);letter-spacing:.06em;margin-bottom:4px}
+.contact-item .val{font-size:12px;font-weight:800;word-break:break-all}
+.modal-note{font-size:10px;color:var(--muted);margin:18px 0 0;line-height:1.6}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 10% -10%,#e0e7ff,transparent 65%),radial-gradient(700px 420px at 100% 100%,#fae8ff,transparent 60%),linear-gradient(135deg,#f8fafc,#f1f5ff);padding:84px 64px 92px;display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(59,91,255,.18) 1px,transparent 1px);background-size:22px 22px;opacity:.45;pointer-events:none}
+.hero::after{content:"✦";position:absolute;right:38%;top:30px;font-size:46px;color:rgba(124,58,237,.18)}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:60px;line-height:1.1;letter-spacing:-.055em;margin:18px 0 16px;font-weight:900}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#3b5bff,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lead{font-size:15px;font-weight:800;margin:0 0 18px}
+.hero-lead span{color:var(--blue)}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.hero-tags span{border:1px solid rgba(59,91,255,.18);background:rgba(255,255,255,.82);border-radius:999px;padding:6px 13px;font-size:10px;font-weight:800;color:#4a5570;box-shadow:0 4px 12px -8px rgba(17,26,46,.35)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero-visual{position:relative;min-height:390px}
+.window{background:#fff;border:1px solid rgba(148,163,184,.35);border-radius:18px;box-shadow:0 26px 60px -22px rgba(30,58,138,.5);overflow:hidden}
+.window-bar{height:38px;background:linear-gradient(90deg,#eef2ff,#faf5ff);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 14px}
+.dot{width:8px;height:8px;border-radius:50%;background:#d9dce2}.dot:nth-child(1){background:#ff6b6b}.dot:nth-child(2){background:#ffc043}.dot:nth-child(3){background:#49c98b}
+.window-body{padding:20px}
+.big-window{position:absolute;left:36px;top:42px;width:82%;height:250px}
+.big-window .metric-big{font-size:50px;font-weight:900;letter-spacing:-.05em;line-height:1;margin:6px 0 12px;background:linear-gradient(120deg,#3b5bff,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.float-card{position:absolute;width:46%;padding:15px 17px;border-radius:15px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);box-shadow:0 20px 42px -18px rgba(17,26,46,.45)}
+.float-card small{display:block;font-size:9px;color:var(--muted);font-weight:800;letter-spacing:.06em}
+.float-card b{font-size:20px;letter-spacing:-.03em;font-weight:900}
+.float-card .mini{font-size:9px;color:#7c879c;line-height:1.6;margin-top:5px}
+.float-card.f1{right:0;top:0}.float-card.f2{left:0;bottom:18px;border-left-color:var(--violet)}
+.scroll-hint{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);font-size:9px;color:var(--muted);letter-spacing:.12em;text-align:center}
+
+/* 关于我 */
+section#about{background:linear-gradient(180deg,#fff,#fbfcff)}
+.about-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:36px;align-items:start}
+.photo-card{padding:9px;border-radius:22px;background:linear-gradient(135deg,#fff,#eef2ff)}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.mini-card{padding:18px 18px 18px 22px;border-radius:15px;border:1px solid var(--line);background:linear-gradient(135deg,#fff,#f8faff);position:relative;overflow:hidden}
+.mini-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--blue),var(--violet))}
+.mini-card:nth-child(2)::before{background:linear-gradient(180deg,var(--cyan),var(--blue))}
+.mini-card .pill{margin-bottom:10px}
+.mini-card h4{font-size:14px;margin:0 0 8px;font-weight:850}
+.mini-card .kv:last-child{border-bottom:0}
+
+/* 能力 */
+.value{background:linear-gradient(180deg,#f7f9fc,#eef2ff);overflow:hidden}
+.value::before{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.10),transparent 70%);pointer-events:none}
+.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
+.value-card{padding:24px;position:relative;overflow:hidden}
+.value-card::after{content:"";position:absolute;right:-32px;bottom:-32px;width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,rgba(59,91,255,.08),transparent)}
+.value-card .ic{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;margin-bottom:16px;box-shadow:0 9px 20px -8px rgba(59,91,255,.75);position:relative;z-index:1}
+.value-card:nth-child(3n+2) .ic{background:linear-gradient(135deg,var(--cyan),var(--blue))}
+.value-card:nth-child(3n+3) .ic{background:linear-gradient(135deg,var(--amber),var(--rose))}
+.value-card h4{font-size:16px;margin:0 0 8px;font-weight:850}
+.value-card p{font-size:11px;color:var(--muted);margin:0 0 14px}
+.value-card .chip{border-radius:999px;background:var(--blue-l);color:var(--blue);padding:5px 11px;font-size:10px;font-weight:850;display:inline-block;margin-top:10px;position:relative;z-index:1}
+
+/* 数据成果 */
+.metrics{background:#fff}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.metric{padding:26px;border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .28s,box-shadow .28s}
+.metric:hover{transform:translateY(-4px);box-shadow:0 24px 50px -20px rgba(17,26,46,.28)}
+.metric::before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--blue),var(--violet))}
+.metric:nth-child(2)::before{background:linear-gradient(90deg,var(--cyan),var(--blue))}
+.metric:nth-child(3)::before{background:linear-gradient(90deg,var(--amber),var(--rose))}
+.metric .num{font-size:48px;font-weight:900;letter-spacing:-.055em;line-height:1.05;background:linear-gradient(120deg,#3b5bff,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric:nth-child(2) .num{background:linear-gradient(120deg,#0891b2,#3b5bff);-webkit-background-clip:text;color:transparent}
+.metric:nth-child(3) .num{background:linear-gradient(120deg,#f59e0b,#e11d48);-webkit-background-clip:text;color:transparent}
+.metric .num small{font-size:20px}
+.metric h4{font-size:12px;margin:10px 0 6px;font-weight:850}
+.metric p{font-size:10px;color:var(--muted);margin:0}
+.metric-strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.metric-strip div{padding:16px;text-align:center;border-right:1px solid var(--line)}
+.metric-strip div:last-child{border-right:0}
+.metric-strip div:nth-child(1){background:linear-gradient(135deg,#eef2ff,#e0e7ff)}
+.metric-strip div:nth-child(2){background:linear-gradient(135deg,#f5f3ff,#ede9fe)}
+.metric-strip div:nth-child(3){background:linear-gradient(135deg,#ecfeff,#d5f5fa)}
+.metric-strip div:nth-child(4){background:linear-gradient(135deg,#fffbeb,#fef3c7)}
+.metric-strip b{display:block;font-size:21px;color:var(--ink);letter-spacing:-.03em;font-weight:900}
+.metric-strip span{font-size:10px;color:var(--muted)}
+
+/* 案例 */
+.cases{background:linear-gradient(180deg,#fafbfc,#f5f7ff)}
+.case{display:grid;grid-template-columns:1.1fr .9fr;gap:0;padding:0;overflow:hidden;margin-bottom:22px;border-radius:20px}
+a.case{display:grid;grid-template-columns:1.1fr .9fr;gap:0;padding:0;overflow:hidden;margin-bottom:22px;border-radius:20px;text-decoration:none;color:inherit;transition:transform .3s ease,box-shadow .3s ease}
+a.case:hover{transform:translateY(-3px);box-shadow:0 22px 44px -22px rgba(17,26,46,.35)}
+.case-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.case>div:first-child{padding:26px 28px}
+.case h4{font-size:21px;margin:0 0 14px;letter-spacing:-.025em;font-weight:900}
+.case-visual{position:relative;overflow:hidden;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:20px;text-align:center;background:linear-gradient(135deg,#1e3a8a,#312e81)}
+.case.c1 .case-visual{background:linear-gradient(135deg,#1e3a8a,#312e81)}
+.case.c2 .case-visual{background:linear-gradient(135deg,#0f766e,#155e75)}
+.case.c3 .case-visual{background:linear-gradient(135deg,#6d28d9,#4c1d95)}
+.case.c4 .case-visual{background:linear-gradient(135deg,#b45309,#7c2d12)}
+.case.c5 .case-visual{background:linear-gradient(135deg,#1e40af,#5b21b6)}
+.case-visual::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08);right:-70px;top:-80px}
+.case-visual::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;border:1px solid rgba(255,255,255,.12);left:-60px;bottom:-70px}
+.case-visual .k{font-size:10px;color:rgba(255,255,255,.75);letter-spacing:.08em;position:relative;z-index:1}
+.case-visual .v{font-size:52px;font-weight:900;letter-spacing:-.05em;margin:4px 0 14px;position:relative;z-index:1;text-shadow:0 8px 22px rgba(0,0,0,.25)}
+.case-visual .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1}
+.case-visual .tags span{font-size:9px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(4px)}
+
+/* 更多作品 */
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.work-card{padding:12px 12px 16px;overflow:hidden}
+.work-card h4{font-size:14px;margin:0 0 5px;font-weight:850}
+.work-card p{font-size:10px;color:var(--muted);margin:0 0 10px}
+.work-card .tags{display:flex;gap:6px;flex-wrap:wrap}
+.work-card .tags span{font-size:9px;color:var(--blue);background:var(--blue-l);padding:3px 9px;border-radius:999px;font-weight:800}
+
+/* 更多作品 · 项目封面图 */
+.work-cover{position:relative;height:186px;border-radius:13px;overflow:hidden;margin-bottom:12px;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease;display:flex;flex-direction:column;justify-content:space-between;padding:15px 16px;color:#fff;isolation:isolate}
+.work-cover:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(17,26,46,.55)}
+.work-cover:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.work-cover::before{content:"";position:absolute;inset:0;z-index:-2}
+.work-cover::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.32;background-image:radial-gradient(circle at 18% 12%,rgba(255,255,255,.35) 0,transparent 42%),radial-gradient(circle at 88% 82%,rgba(255,255,255,.22) 0,transparent 38%)}
+.cover-ship::before{background:linear-gradient(135deg,#1e3a8a 0%,#3b5bff 58%,#6d8bff 100%)}
+.cover-ai::before{background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 58%,#b478f5 100%)}
+.cover-rfm::before{background:linear-gradient(135deg,#0e7490 0%,#0891b2 58%,#3fc5dc 100%)}
+.cover-ghost{position:absolute;right:-4px;bottom:-26px;font-size:128px;font-weight:900;line-height:1;opacity:.09;letter-spacing:-.06em;z-index:-1;pointer-events:none}
+.cover-top{display:flex;justify-content:space-between;align-items:center}
+.cover-idx{font-size:21px;font-weight:900;opacity:.42;letter-spacing:-.02em}
+.cover-badge{font-size:9px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);letter-spacing:.04em}
+.cover-main{position:relative}
+.cover-kpi{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cover-kpi b{font-size:29px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.cover-kpi span{font-size:10px;opacity:.86;font-weight:700}
+.cover-sub{margin-top:5px;font-size:10px;opacity:.78;letter-spacing:.02em}
+.cover-foot{display:flex;justify-content:space-between;align-items:center;font-size:9px;opacity:.86;border-top:1px solid rgba(255,255,255,.24);padding-top:8px}
+.cover-more{font-weight:800;white-space:nowrap}
+.work-cover:hover .cover-more{transform:translateX(3px);display:inline-block;transition:transform .2s}
+
+/* 项目预览弹窗 · 复用 modal-mask 遮罩 */
+.proj-modal{max-width:860px;width:100%;padding:0;overflow:hidden;animation:projIn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes projIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.proj-head{padding:20px 24px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.proj-head h3{margin:0;font-size:18px;font-weight:900;letter-spacing:-.02em}
+.proj-head p{margin:3px 0 0;font-size:10.5px;color:var(--muted)}
+.proj-close{position:static;flex:0 0 auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:19px;font-weight:800;line-height:1;cursor:pointer;color:var(--muted)}
+.proj-close:hover{background:var(--blue-l);color:var(--blue);border-color:var(--blue)}
+.proj-body{padding:20px 24px 24px;background:var(--cream);max-height:70vh;overflow:auto}
+
+/* 预览 demo 通用 */
+.demo{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.demo-bar{height:34px;padding:0 14px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#eef2ff,#f7f5ff)}
+.demo-bar.ship{background:linear-gradient(90deg,#eef2ff,#e0e7ff)}
+.demo-bar.ai{background:linear-gradient(90deg,#f5f3ff,#ede9fe)}
+.demo-bar.rfm{background:linear-gradient(90deg,#ecfeff,#d5f5fa)}
+.demo-bar .d{width:8px;height:8px;border-radius:50%;background:#dfe3ea}
+.demo-bar .d:nth-child(1){background:#ff6b6b}.demo-bar .d:nth-child(2){background:#ffc043}.demo-bar .d:nth-child(3){background:#49c98b}
+.demo-bar .t{font-size:10.5px;font-weight:850;color:#8590a6;margin-left:6px;letter-spacing:.02em}
+.demo-body{padding:18px}
+.demo-cap{font-size:11px;font-weight:850;color:#7d8aa2;margin:0 0 9px;letter-spacing:.02em}
+.demo-cap:not(:first-child){margin-top:18px}
+
+/* demo: 运费 */
+.d-opt-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.d-opt{border:1px solid var(--line);border-radius:10px;padding:11px 8px;text-align:center;background:#fbfcff}
+.d-opt b{display:block;font-size:12px;color:#3b4761}
+.d-opt span{display:block;font-size:10px;color:#8590a6;margin-top:2px}
+.d-opt.on{border-color:var(--blue);background:var(--blue-l);box-shadow:0 4px 14px -8px rgba(59,91,255,.8)}
+.d-opt.on b{color:var(--blue)}
+.d-tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.d-tbl th,.d-tbl td{padding:9px 10px;border-bottom:1px solid #edf1f7;text-align:left}
+.d-tbl th{font-size:10px;color:#8590a6;font-weight:800;background:#fafbfe}
+.d-tbl td b{font-weight:850;color:#2f3b55}
+.d-tbl tr:last-child td{border-bottom:none}
+.d-call{margin-top:12px;padding:11px 14px;border-radius:9px;background:linear-gradient(90deg,#fff1f2,#fff7ed);border:1px solid #fecdd3;font-size:11.5px;color:#9f3a4a;text-align:center}
+.d-call b{font-size:16px;color:var(--rose);font-weight:900}
+
+/* demo: AI 工作流 */
+.d-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.d-step{text-align:center;border:1px solid #ece7fb;background:#faf8ff;border-radius:10px;padding:11px 5px 9px}
+.d-step i{display:grid;place-items:center;width:24px;height:24px;margin:0 auto 6px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,var(--violet));color:#fff;font-size:12px;font-style:normal;font-weight:900}
+.d-step b{display:block;font-size:10px;color:#5b4a86;line-height:1.3}
+.d-step span{display:block;font-size:9px;color:#9a8cb8;margin-top:3px}
+.d-step.last{background:#fffbeb;border-color:#fde68a}
+.d-step.last i{background:linear-gradient(135deg,#fbbf24,var(--amber))}
+.d-step.last b{color:#8a6d1f}
+.d-step.last span{color:#b49a5a}
+.d-langs{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.d-langs span{font-size:10px;font-weight:850;color:var(--violet);background:#f1ecff;border:1px solid #e4d9ff;border-radius:6px;padding:5px 10px}
+.d-langs .ok{margin-left:auto;color:#b45309;background:#fffbeb;border-color:#fde68a}
+.d-kpi-row{display:flex;gap:10px;margin-top:14px}
+.d-kpi{flex:1;border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fafbfe}
+.d-kpi span{display:block;font-size:10px;color:var(--muted)}
+.d-kpi b{display:block;font-size:19px;color:var(--violet);font-weight:900;margin-top:2px;letter-spacing:-.02em}
+
+/* demo: RFM */
+.d-rfm{display:grid;grid-template-columns:1fr 168px;gap:14px}
+.d-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,52px);gap:6px}
+.d-grid i{display:grid;place-items:center;border-radius:8px;font-size:10.5px;font-style:normal;font-weight:800;color:#fff;background:#dbeafe}
+.d-grid i:nth-child(1){background:#eef2f8;color:#8b98ab}
+.d-grid i:nth-child(2){background:#dbeafe;color:#5b6d8f}
+.d-grid i:nth-child(3){background:#c7dbfb;color:#3f5f9e}
+.d-grid i:nth-child(4){background:#bfdbfe;color:#345690}
+.d-grid i:nth-child(5){background:#93c5fd;color:#fff}
+.d-grid i:nth-child(6){background:#60a5fa;color:#fff}
+.d-grid i:nth-child(7){background:#3b82f6;color:#fff}
+.d-grid i:nth-child(8){background:var(--cyan);color:#fff}
+.d-grid i:nth-child(9){background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff}
+.d-mets{display:flex;flex-direction:column;gap:9px}
+.d-met{border:1px solid #d5f0f6;background:#f0fbfd;border-radius:9px;padding:9px 11px}
+.d-met span{display:block;font-size:10px;color:#6f8b95}
+.d-met b{display:block;font-size:20px;color:var(--cyan);font-weight:900;margin-top:1px;letter-spacing:-.02em}
+.d-note{margin-top:14px;padding-top:12px;border-top:1px solid #edf1f7;font-size:10.5px;color:var(--muted);text-align:center}
+.d-note b{color:var(--cyan)}
+
+
+/* 流程 */
+.flow{background:linear-gradient(180deg,#fff,#f7f9fc)}
+.flow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.flow-grid.three{grid-template-columns:repeat(3,1fr)}
+.step{padding:20px;border-radius:15px;border:1px solid var(--line);background:#fff;min-height:160px;position:relative;overflow:hidden;box-shadow:0 10px 28px -20px rgba(17,26,46,.35)}
+.step::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--blue),var(--violet))}
+.step:nth-child(even)::before{background:linear-gradient(90deg,var(--cyan),var(--blue))}
+.step .n{font-size:32px;font-weight:900;letter-spacing:-.05em;line-height:1;background:linear-gradient(120deg,#3b5bff,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step .en{font-size:9px;letter-spacing:.12em;color:var(--muted);margin:4px 0 12px;text-transform:uppercase;font-weight:800}
+.step h4{font-size:14px;margin:0 0 7px;font-weight:850}
+.step p{font-size:10px;color:var(--muted);margin:0}
+
+/* 深色：经历与工具 */
+.dark{background:radial-gradient(700px 400px at 100% 0%,rgba(30,58,138,.42),transparent 60%),radial-gradient(500px 400px at 0% 100%,rgba(124,58,237,.22),transparent 60%),var(--dark);color:#fff;overflow:hidden}
+.dark .sub-en{color:#93b4ff}
+.dark .sec-desc{color:#9aa8c2}
+.dark .label{color:#93b4ff}.dark .label::before{background:linear-gradient(90deg,#3b5bff,#7c3aed)}
+.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:42px}
+.time-item{border-top:2px solid transparent;background:linear-gradient(90deg,var(--blue),var(--violet)) top/100% 2px no-repeat;padding-top:18px;position:relative}
+.time-item::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:#7ea0ff;box-shadow:0 0 0 4px var(--dark)}
+.time-item time{display:inline-block;font-size:9px;color:#fff;font-weight:850;letter-spacing:.05em;background:linear-gradient(135deg,var(--blue),var(--violet));padding:3px 9px;border-radius:6px}
+.time-item h4{font-size:14px;margin:10px 0 11px;line-height:1.4;font-weight:850}
+.tool-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+.skill-row{margin-bottom:14px}
+.skill-row .top{display:flex;justify-content:space-between;font-size:10px;margin-bottom:6px;color:#c9d3e6}
+.bar{height:7px;border-radius:999px;background:#1c2740;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3b5bff,#7c3aed);border-radius:999px;box-shadow:0 0 12px rgba(59,91,255,.45)}
+.tool-tags{display:flex;gap:8px;flex-wrap:wrap}
+.tool-tags span{border:1px solid var(--dark-line);border-radius:999px;padding:6px 12px;font-size:10px;color:#c9d3e6;background:#151f38;transition:.2s}
+.tool-tags span:hover{border-color:#5b7cff;color:#fff;background:#1c2a4a}
+
+/* 联系 */
+.contact{background:radial-gradient(600px 300px at 80% 0%,rgba(30,58,138,.5),transparent 65%),linear-gradient(135deg,#101b34,#0c1426);border-top:1px solid var(--dark-line)}
+.contact h2{font-size:50px;letter-spacing:-.05em;margin-bottom:10px;font-weight:900;color:#fff}
+.contact h2 .blue{background:linear-gradient(120deg,#93b4ff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.contact .sub{color:#aab6cd;font-size:13px;margin:0 0 32px;max-width:720px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.contact-card{border:1px solid var(--dark-line);border-radius:15px;padding:18px;background:linear-gradient(135deg,#16223d,#101a30);display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:.25s}
+.contact-card:hover{border-color:#5b7cff;transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(59,91,255,.5)}
+.contact-card .ic{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#243a66,#1c2a4a);color:#93b4ff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex:0 0 auto}
+.contact-card small{display:block;font-size:9px;color:#8f9db8;letter-spacing:.06em}
+.contact-card b{font-size:11px;color:#e8edf7}
+.contact-card .arrow{margin-left:auto;color:#93b4ff;font-size:12px}
+.foot{padding:22px 40px;border-top:1px solid var(--dark-line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#8794ae;font-size:10px;background:#0a1122}
+.foot a{margin-right:14px}
+.foot a:hover{color:#fff}
+
+@media(max-width:1000px){
+  .hero,.about-grid,.case,a.case,.tool-grid{grid-template-columns:1fr}
+  .hero-visual{min-height:340px}
+  .value-grid,.metric-grid,.work-grid,.time-grid,.flow-grid,.flow-grid.three,.contact-grid{grid-template-columns:repeat(2,1fr)}
+  section,.hero{padding:56px 32px}
+  nav{padding:0 24px}
+  .nav-links{display:none}
+  .metric-strip{grid-template-columns:repeat(2,1fr)}
+  .metric-strip div:nth-child(2){border-right:0}
+}
+@media(max-width:640px){
+  .value-grid,.metric-grid,.work-grid,.time-grid,.flow-grid,.flow-grid.three,.contact-grid,.mini-grid,.metric-strip{grid-template-columns:1fr}
+  h2{font-size:29px}.hero h1{font-size:44px}.contact h2{font-size:36px}
+  section,.hero,.contact{padding:44px 22px}
+  .metric-strip div{border-right:0;border-bottom:1px solid var(--line)}
+  .modal-body{grid-template-columns:1fr;text-align:center}
+  .qr-box{max-width:160px;margin:0 auto}
+  .contact-list{align-items:center}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 线框图标注 -->
+  <div class="wf-note">
+    <div><b>Andrea · PRODUCT LEAD</b>　2026 PORTFOLIO　｜　营销 · 用户 · 数据</div>
+    <div class="wf-legend">
+      <span><i class="lg-gray"></i>策略判断</span>
+      <span><i class="lg-blue"></i>增长结果</span>
+      <span><i class="lg-dark"></i>体系沉淀</span>
+    </div>
+  </div>
+
+  <!-- 导航 -->
+  <nav>
+    <div class="brand"><span class="mark">PM</span><div>Andrea<small>PRODUCT LEAD</small></div></div>
+    <div class="nav-links">
+      <a class="active" href="#about">关于我</a>
+      <a href="#value">核心价值</a>
+      <a href="#numbers">数据成果</a>
+      <a href="#cases">精选案例</a>
+      <a href="#work">更多作品</a>
+      <span class="nav-sub">
+        <a class="main" href="AI_viedo_page.html">AI 作品集 ↓</a>
+        <span class="sub">
+          <a href="AI_viedo_page.html">AI 短视频作品集</a>
+        </span>
+      </span>
+      <a href="#experience">经历</a>
+    </div>
+    <a class="nav-cta" href="#contact">下载简历 ↗</a>
+  </nav>
+
+  <!-- 首屏 -->
+  <header class="hero">
+    <div>
+      <span class="pill">PRODUCT LEADER · 9 YEARS</span>
+      <h1>把营销、用户与数据<br>做成<em>增长产品</em>。</h1>
+      <p class="hero-lead">营销运营 <span>×</span> 用户增长 <span>×</span> 数据经营</p>
+      <p class="copy" style="max-width:560px;margin-bottom:18px">9 年产品经验，主线始终是<span class="hl">营销运营、用户与数据</span>：从投放口径、用户标签到会员营收，让每个决策都有数字依据；近年以独立站为经营主线，把市场判断、SKU 规则、履约毛利与转化迭代做成可复用的产品体系。</p>
+      <div class="hero-tags">
+        <span>Shopify 独立站</span><span>营销运营</span><span>用户与会员增长</span><span>数据经营</span><span>AI 提效</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#cases">查看核心案例</a>
+        <a class="btn ghost" href="#contact">预约沟通</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="window big-window">
+        <div class="window-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="window-body">
+          <span class="pill gray">GROWTH DASHBOARD</span>
+          <div class="metric-big">+22%</div>
+          <div class="kv"><span>新客 CPA</span><b>-13%</b></div>
+          <div class="kv"><span>指标口径 / SQL 报表</span><b>42 / 50+</b></div>
+          <div class="kv"><span>7 日活跃 / 购买</span><b>+71.2% / +6.3%</b></div>
+          <div class="kv" style="border-bottom:0"><span>月度取数效率</span><b>3 天 → 2 小时</b></div>
+        </div>
+      </div>
+      <div class="float-card f1"><small>用户增长</small><b>+14%</b><div class="mini">意向付费用户 · RFM 分层触达</div></div>
+      <div class="float-card f2"><small>数据效率</small><b>3天 → 2h</b><div class="mini">42 口径统一 · 50+ 报表沉淀</div></div>
+      <div class="scroll-hint">SCROLL ↓</div>
+    </div>
+  </header>
+
+  <!-- 关于我 -->
+  <section id="about">
+    <div class="label">01 / ABOUT ME</div>
+    <h2>关于我</h2>
+    <p class="sub-en">自我认知 / Self Awareness</p>
+    <p class="sec-desc">用一段话讲清“我是谁、擅长什么、为什么值得聊”：九年产品经历，主线始终围绕营销运营、用户增长与数据经营，近年以跨境独立站为经营主线。</p>
+    <div class="about-grid">
+      <div class="card photo-card">
+        <img class="avatar" src="assets/avatar.png" alt="个人卡通照" style="object-fit:cover;aspect-ratio:3/4;object-position:center top">
+      </div>
+      <div class="about-copy">
+        <p class="copy"><strong>9 年产品经验</strong>，主线始终是营销运营、用户与数据：从投放口径、用户标签到会员营收，让每个决策都有数字依据。</p>
+        <p class="copy">2013–2017 投融资 / CRM / PLM 产品经理 → 2017–2020 内容社区 / 电商产品经理 → 2020–2023 理财教育高级产品经理 → <strong>2022 至今跨境独立站产品负责人</strong>。一路从产品基本功走到经营视角，把市场判断、SKU 规则、履约毛利与转化迭代做成可复用的产品体系。</p>
+        <p class="copy">做事方式：先定义“什么算好”，再逐条拿数字兑现。评价权不在自我介绍里，而在能被追问到底的标准与证据里。</p>
+        <div class="mini-grid">
+          <div class="mini-card">
+            <span class="pill">MARKETING</span>
+            <h4>营销增长</h4>
+            <p class="copy">投放口径统一、渠道绩效月度核算、预算归因与漏斗优化；GA4 区分 CPC 与购买口径，把 ROI +22% 讲清钱花在哪、效果从哪来。</p>
+            <div class="kv"><span>新客 CPA</span><b>-13%</b></div>
+            <div class="kv"><span>整体 ROI</span><b>+22%</b></div>
+          </div>
+          <div class="mini-card">
+            <span class="pill gray">USER & DATA</span>
+            <h4>用户与数据</h4>
+            <p class="copy">用户 / 订单 / 场景三维标签 + RFM 圈选，对接资源位、推荐位与优惠券；统一 42 个口径，取数 3 天→2 小时。</p>
+            <div class="kv"><span>意向付费 / 续费率</span><b>+14% / +6.7pt</b></div>
+            <div class="kv"><span>会员月营收</span><b>+31%</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心价值 -->
+  <section class="value" id="value">
+    <div class="label">02 / CORE VALUE</div>
+    <h2>我能创造最大价值的地方</h2>
+    <p class="sub-en">竞争优势 / Competitive Edge</p>
+    <p class="sec-desc">把9年产品经验收敛成六件可交付的事，每一项都有能被追问的数字</p>
+
+    <div class="value-grid six">
+      <div class="card value-card">
+        <div class="ic">AI</div><h4>AI 产品与评估</h4>
+        <p class="copy">自建 5 步工作流：竞品评论抓取 → 痛点聚类 → 卖点生成 → 多语言本地化 → 人工校准。单品调研 3 天→4 小时（提效 87.5%），月上新 6→18 款、覆盖 4 站点。</p>
+        <span class="chip">提效 87.5% · 6→18 款</span>
+      </div>
+      <div class="card value-card">
+        <div class="ic">S</div><h4>产品战略与愿景</h4>
+        <p class="copy">让路线图对齐业务目标：22 模块全站规划未推进就换路径，改从诊断与竞品对标切入；把市场判断、选品定义、定价履约、上架转化、迭代放大串成 5/5 环节有数字的全链路。</p>
+        <span class="chip">5/5 环节有数字</span>
+      </div>
+      <div class="card value-card">
+        <div class="ic">G</div><h4>市场进入与竞品判断</h4>
+        <p class="copy">用平台样本对美日德英加做销量 / 销售额 / 均价 / 毛利 / 集中度 / 退货率六维量化；以 Vistaprint、Printful 等对标全流程，把 93 行竞品功能、429 行类目结构转成需求池。</p>
+        <span class="chip">93 行功能 · 429 行类目</span>
+      </div>
+      <div class="card value-card">
+        <div class="ic">R</div><h4>产品发现与用户研究</h4>
+        <p class="copy">全量拆解 Vistaprint 免运门槛、大件加收与国际清单；用用户 / 订单 / 场景三维标签与 RFM 圈选，把行为翻译成可触达的人群。</p>
+        <span class="chip">三维标签 · RFM 圈选</span>
+      </div>
+      <div class="card value-card">
+        <div class="ic">D</div><h4>数据与分析</h4>
+        <p class="copy">统一 42 个指标口径，搭 50+ SQL 报表与 17 个购买流程埋点，月度取数 3 天→2 小时；用 GA4 归因与漏斗复盘，把 CPA -13%、ROI +22%、7 日活跃 +71.2% 讲清来源。</p>
+        <span class="chip">42 口径 · 17 埋点</span>
+      </div>
+      <div class="card value-card">
+        <div class="ic">A</div><h4>可复用资产</h4>
+        <p class="copy">沉淀模板 / SOP：选品打分卡、单品 UE 测算表、竞品规则对照表、运费与三档时效表、AI 工作流 SOP——换市场、换品类都能直接取用。</p>
+        <span class="chip">5 类模板 · 直接取用</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据成果 -->
+  <section class="metrics" id="numbers">
+    <div class="label">03 / IMPACT IN NUMBERS</div>
+    <h2>数据成果</h2>
+    <p class="sub-en">可量化的业务结果 / Growth in Numbers</p>
+    <p class="sec-desc">三张主卡讲最强结果，下面一条小指标带补充证据；数字口径在案例内可复核。</p>
+    <div class="metric-grid">
+      <div class="metric"><div class="num">+22<small>%</small></div><h4>投放 ROI 提升</h4><p>统一口径 + 渠道绩效核算 + 归因复盘</p></div>
+      <div class="metric"><div class="num">+14<small>%</small></div><h4>意向付费用户</h4><p>用户标签体系 + RFM 圈选 + 分层触达</p></div>
+      <div class="metric"><div class="num">3天→2h</div><h4>月度取数效率</h4><p>42 个口径统一 + 50+ SQL 报表沉淀</p></div>
+    </div>
+    <div class="metric-strip">
+      <div><b>+71.2%</b><span>改版后 7 日活跃</span></div>
+      <div><b>+31%</b><span>会员月营收</span></div>
+      <div><b>+6.7pt</b><span>季度续费率</span></div>
+      <div><b>87.5%</b><span>AI 调研提效</span></div>
+    </div>
+    <p class="note">补充：新客 CPA -13%；会话 +66.8%、事件 +97.2%、购买 +6.3%；月上新 6→18 款覆盖 4 站点。以上均为项目内统计口径，逐项可追问。</p>
+  </section>
+
+  <!-- 精选案例 -->
+  <section class="cases" id="cases">
+    <div class="label">04 / SELECTED CASES</div>
+    <h2>精选案例研究</h2>
+    <p class="sub-en">影响力证明 / Case Studies</p>
+    <p class="sec-desc">五个项目，五个能被复核的结果。不写“负责过什么”，只写“改变了什么”——每个案例固定四段：背景 → 做法 → 结果 → 取舍；右侧放一个可被追问的大数字。</p>
+
+    <a class="card case c1" href="project_detail_page.html#case-1" aria-label="查看案例：独立站整站改版与转化漏斗">
+      <div>
+        <div class="case-tags"><span class="pill">数据经营</span><span class="pill gray">独立站增长</span></div>
+        <h4>独立站整站改版与转化漏斗</h4>
+        <div class="case-line"><b>背景</b><span>旧站板块少、移动端体验弱、导航层级不清，22 模块全站规划未获推进。</span></div>
+        <div class="case-line"><b>做法</b><span>否掉一次性重构，改从诊断与竞品对标切入，按首页 → 导航 → 类目 → 详情 → 购物车分批重做；定义 17 个购买流程埋点，补齐定制印刷特有的 upload / design / 规格 / 报价环节。</span></div>
+        <div class="case-line"><b>结果</b><span>GA4 改版后 7 日环比：活跃 +71.2%、会话 +66.8%、事件 +97.2%、购买 +6.3%。</span></div>
+        <div class="case-line"><b>取舍</b><span>先改转化主链路再谈后台；涨幅为 7 日环比口径，非严格前后对比。</span></div>
+      </div>
+      <div class="case-visual"><div class="k">GA4 · 7 日环比</div><div class="v">+71.2%</div><div class="tags"><span>活跃用户</span><span>17 个埋点</span><span>漏斗迭代</span></div></div>
+    </a>
+
+    <a class="card case c2" href="project_detail_page.html#case-2" aria-label="查看案例：广告获客增长报表体系">
+      <div>
+        <div class="case-tags"><span class="pill">营销增长</span><span class="pill gray">数据经营</span></div>
+        <h4>广告获客增长报表体系</h4>
+        <div class="case-line"><b>背景</b><span>投放缺少统一口径，成本与效率难衡量，渠道绩效依赖人工核算并对接财务。</span></div>
+        <div class="case-line"><b>做法</b><span>拉齐数据口径、建立异常监控；按成本 / 完成度 / 获客质量设计渠道负责人月度绩效核算；建立策略记录与效果归因的复盘机制，据此调整渠道、预算与人群。</span></div>
+        <div class="case-line"><b>结果</b><span>新客 CPA -13%，整体 ROI +22%。</span></div>
+        <div class="case-line"><b>取舍</b><span>先解决口径与绩效这类高频刚需，再补异常监控与策略复盘，避免报表建完无人用。</span></div>
+      </div>
+      <div class="case-visual"><div class="k">投放效率</div><div class="v">+22%</div><div class="tags"><span>CPA -13%</span><span>渠道绩效</span><span>归因复盘</span></div></div>
+    </a>
+
+    <a class="card case c3" href="project_detail_page.html#case-3" aria-label="查看案例：用户精准营销工具与品类转化复购提升">
+      <div>
+        <div class="case-tags"><span class="pill">用户增长</span><span class="pill gray">精准营销</span></div>
+        <h4>用户精准营销工具与品类转化复购提升</h4>
+        <div class="case-line"><b>背景</b><span>品类产品多、用户行为分散，运营缺少统一的人群圈选与触达能力；转化率与复购率缺少可归因的衡量口径。</span></div>
+        <div class="case-line"><b>做法</b><span>统一 42 个指标口径并接入 SDK 埋点；从用户、订单、场景三维搭建标签体系 1.0，支持规则、行为与 RFM 多方式圈选，对接运营资源位、推荐位与优惠券，按品类做人群分层触达；围绕浏览—加购—购买—复购四段搭 50+ 报表，用 RFM + 复购概率建复购预警与流失召回模型。</span></div>
+        <div class="case-line"><b>结果</b><span>意向付费用户 +14%、季度续费率 +6.7pt，会员月营收 +31%；月度取数 3 天→2 小时。</span></div>
+        <div class="case-line"><b>取舍</b><span>先做 3 张高频报表验证价值再铺量，标签体系先覆盖通用分群，避免建完 50 张没人用。</span></div>
+      </div>
+      <div class="case-visual"><div class="k">转化与复购</div><div class="v">+14%</div><div class="tags"><span>标签体系</span><span>RFM</span><span>会员营收 +31%</span></div></div>
+    </a>
+
+    <a class="card case c4" href="project_detail_page.html#case-4" aria-label="查看案例：物流与运费体系（成本与履约）">
+      <div>
+        <div class="case-tags"><span class="pill">履约毛利</span><span class="pill gray">成本与规则</span></div>
+        <h4>物流与运费体系（成本与履约）</h4>
+        <div class="case-line"><b>背景</b><span>自家规则是满 $50 包 FedEx 快邮、不足走 USPS、FedEx 收 $9.99，free sample 另有单独规则；竞品规则更细。低客单大批量订单的运费直接吃掉毛利。</span></div>
+        <div class="case-line"><b>做法</b><span>先盘自家现状 → 全量拆 Vistaprint（满 $100 免运、ProAdvantage 满 $60、大批量按品类加收、大件 $14.99/单、国际清单、新加坡 400 新元关税、APO/MPO 不支持）→ 提按金额、按数量、单商品三种计费 → 用 500 件纸袋 $582.07 订单算例验证：按数量 $19.9 / $34.99，按金额 $29.99 / $39.99，两口径差 $10 以上 → 前端落 Economy 10–15 天 / Standard 7–10 天 / Express 3 天，重货单列 20–25 天 → Sticker 与 Labels 常规 7→6 天，一期上线。</span></div>
+        <div class="case-line"><b>结果</b><span>新物流政策一期上线，计费与时效同步生效。本质是单位经济模型的前端表达——把运费从客服话术升级成可计算的毛利防线，也是全站最少人拿得出证据、最能回答“这个品为什么不赚钱”的一段。</span></div>
+        <div class="case-line"><b>取舍</b><span>单一按金额计费会让低客单大批量订单直接亏运费；时效承诺不清会引发售后；国内系统与 Shopify 的订单 / ERP / 前端可选配送三条链路要打通。目前只有规则，尚无前后毛利账。</span></div>
+      </div>
+      <div class="case-visual"><div class="k">500 件纸袋 $582.07 算例</div><div class="v">$10+</div><div class="tags"><span>履约毛利</span><span>运费规则</span><span>Shopify 独立站</span></div></div>
+    </a>
+
+    <a class="card case c5" href="project_detail_page.html#case-5" aria-label="查看案例：AI 选品与多语言 Listing 工作流">
+      <div>
+        <div class="case-tags"><span class="pill">AI 提效</span><span class="pill gray">多语言上新</span></div>
+        <h4>AI 选品与多语言 Listing 工作流</h4>
+        <div class="case-line"><b>背景</b><span>单品调研周期长，多站点上新受限于人力。</span></div>
+        <div class="case-line"><b>做法</b><span>竞品评论抓取 → 痛点聚类 → 卖点生成 → 多语言本地化 → 人工校准。</span></div>
+        <div class="case-line"><b>结果</b><span>单品调研 3 天→4 小时（提效 87.5%），月上新 6→18 款，覆盖 4 站点。</span></div>
+        <div class="case-line"><b>取舍</b><span>保留人工校准环节，AI 产出不直接上线。</span></div>
+      </div>
+      <div class="case-visual"><div class="k">AI 提效</div><div class="v">87.5%</div><div class="tags"><span>AI 工作流</span><span>提效</span><span>多语言</span></div></div>
+    </a>
+  </section>
+
+  <!-- 更多作品 -->
+  <section id="work">
+    <div class="label">05 / MORE WORK</div>
+    <h2>更多作品</h2>
+    <p class="sub-en">实战能力 / Hands-on Capability</p>
+    <p class="sec-desc">六张卡片快速展示项目广度：图片位 + 一句话结果 + 能力标签，不做长文。</p>
+
+    <div class="work-grid">
+      <div class="card work-card"><div class="work-cover cover-ship" data-demo="ship" data-title="物流与运费体系" data-sub="Shopify 独立站 · 履约毛利 · 500 件纸袋算例" role="button" tabindex="0" aria-label="预览项目：物流与运费体系"><span class="cover-ghost">01</span><div class="cover-top"><span class="cover-idx">01</span><span class="cover-badge">履约毛利</span></div><div class="cover-main"><div class="cover-kpi"><b>$10+</b><span>两种计费口径差额</span></div><div class="cover-sub">500 件纸袋 · $582.07 算例</div></div><div class="cover-foot"><span>Shopify · 运费规则</span><span class="cover-more">点击预览 →</span></div></div><h4>物流与运费体系</h4><p>把运费从客服话术变成毛利防线；500 件纸袋算例验证两种计费口径差 $10+</p><div class="tags"><span>履约毛利</span><span>Shopify</span></div></div>
+      <div class="card work-card"><div class="work-cover cover-ai" data-demo="ai" data-title="AI 选品与多语言 Listing" data-sub="5 步工作流 · 四语种本地化 · 人工校准兜底" role="button" tabindex="0" aria-label="预览项目：AI 选品与多语言 Listing"><span class="cover-ghost">02</span><div class="cover-top"><span class="cover-idx">02</span><span class="cover-badge">AI 工作流</span></div><div class="cover-main"><div class="cover-kpi"><b>3天→4h</b><span>单品调研提效</span></div><div class="cover-sub">5 步流程 · EN/DE/JP/UK 多语言</div></div><div class="cover-foot"><span>月上新 6→18 款</span><span class="cover-more">点击预览 →</span></div></div><h4>AI 选品与多语言 Listing</h4><p>单品调研 3 天压缩到 4 小时，月上新 6→18 款覆盖 4 站点</p><div class="tags"><span>AI 工作流</span><span>提效 87.5%</span></div></div>
+      <div class="card work-card"><div class="work-cover cover-rfm" data-demo="rfm" data-title="用户标签与 RFM 体系" data-sub="RFM 九宫格 · 三维标签 · 50+ 报表沉淀" role="button" tabindex="0" aria-label="预览项目：用户标签与 RFM 体系"><span class="cover-ghost">03</span><div class="cover-top"><span class="cover-idx">03</span><span class="cover-badge">用户增长</span></div><div class="cover-main"><div class="cover-kpi"><b>+14%</b><span>意向付费转化</span></div><div class="cover-sub">RFM 九宫格 · 三维标签体系</div></div><div class="cover-foot"><span>季度续费率 +6.7pt</span><span class="cover-more">点击预览 →</span></div></div><h4>用户标签与 RFM 体系</h4><p>从行为到可触达人群的圈选能力；意向付费 +14%、续费率 +6.7pt</p><div class="tags"><span>用户增长</span><span>精准营销</span></div></div>
+      <div class="card work-card"><div class="visual v1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><path d="M16 5.4a3 3 0 010 5.7M17.5 14c2.6.6 4.5 2.9 4.5 6"/></svg><span class="visual-n">04</span></div><h4>会员营收增长</h4><p>会员月营收 +31%，季度续费率 +6.7pt</p><div class="tags"><span>会员运营</span><span>复购</span></div></div>
+      <div class="card work-card"><div class="visual v2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M7 17v-5M12 17V7M17 17v-8"/><path d="M5 12l5-5 4 3 5-6"/></svg><span class="visual-n">05</span></div><h4>指标口径与报表体系</h4><p>42 个口径、50+ 报表、17 个埋点，取数 3天→2h</p><div class="tags"><span>数据分析</span><span>SQL</span></div></div>
+      <div class="card work-card"><div class="visual v3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></svg><span class="visual-n">06</span></div><h4>可复用资产与 SOP</h4><p>选品打分卡、UE 表、竞品对照表、运费规则表、AI 工作流 SOP</p><div class="tags"><span>方法论</span><span>资产沉淀</span></div></div>
+    </div>
+  </section>
+
+  <!-- 工作流程 -->
+  <section class="flow" id="flow">
+    <div class="label">06 / HOW I WORK</div>
+    <h2>项目经验 + 工作流程</h2>
+    <p class="sub-en">实战能力 / Hands-on Capability</p>
+    <p class="sec-desc">四步法强调从诊断到放大的闭环，区别于只写“负责过什么”。</p>
+    <div class="flow-grid">
+      <div class="step"><div class="n">01</div><div class="en">Research</div><h4>洞察</h4><p>拆市场、竞品、用户与现有数据口径：93 行功能 / 429 行类目转需求池，六维市场量化。</p></div>
+      <div class="step"><div class="n">02</div><div class="en">Define</div><h4>定义</h4><p>定目标、指标、边界与最小可验证方案：42 个口径统一、5 步 AI 工作流上线前先定人工校准点。</p></div>
+      <div class="step"><div class="n">03</div><div class="en">Experiment</div><h4>验证</h4><p>小步上线，埋点回收，用数字复盘取舍：17 个购买流程埋点、先做 3 张高频报表验证再铺量。</p></div>
+      <div class="step"><div class="n">04</div><div class="en">Scale</div><h4>放大</h4><p>沉淀模板与 SOP，换市场换品类可复用：调研 3 天→4 小时，月上新 6→18 款覆盖 4 站点。</p></div>
+    </div>
+  </section>
+
+  <!-- 经历与工具 -->
+  <section class="dark" id="experience">
+    <div class="label">07 / EXPERIENCE & TOOLKIT</div>
+    <h2>工作经历 / 专业能力</h2>
+    <p class="sub-en">专业背景 / Background</p>
+    <p class="sec-desc">四段经历倒叙，每段只留三条最硬的结果；下方接工具与熟练度，呼应深色技能区。</p>
+    <div class="time-grid">
+      <div class="time-item"><time>2022 – 至今 · 最近</time><h4>跨境独立站<br>产品负责人</h4>
+        <ul><li>主导整站改版，7 日活跃 +71.2%、购买 +6.3%</li><li>拆解 Vistaprint 运费时效，落地新物流政策一期</li><li>建三档配送与计费规则，BOM -14%、毛利 +6pt</li></ul>
+      </div>
+      <div class="time-item"><time>2020 – 2023</time><h4>理财教育<br>高级产品经理</h4>
+        <ul><li>建投放报表体系，CPA -13%、ROI +22%</li><li>搭用户标签与精准营销，意向付费 +14%、续费率 +6.7pt</li><li>统一 42 个指标口径，取数 3 天→2 小时</li></ul>
+      </div>
+      <div class="time-item"><time>2017 – 2020</time><h4>内容社区 / 电商<br>产品经理</h4>
+        <ul><li>会员营收半年增长 1.9 倍，搜索渠道营收 +70.4%</li><li>积分任务体系使活跃 KOL 翻倍、短视频周产量 +73.1%</li><li>付费会员营收提升 3 倍</li></ul>
+      </div>
+      <div class="time-item"><time>2013 – 2017 · 起点</time><h4>投融资 / CRM / PLM<br>产品经理</h4>
+        <ul><li>直播互动模块上线，DAU 提升 1 倍</li><li>参与 CRM 1.0，销售下单时间成本 -50%</li><li>PLM 运维保障生产数据与流程稳定</li></ul>
+      </div>
+    </div>
+    <div class="tool-grid">
+      <div>
+        <span class="pill gray" style="background:#222633;color:#aeb4bf">核心能力 / SKILLS</span>
+        <div class="skill-row" style="margin-top:14px"><div class="top"><span>营销增长与归因</span><span>90%</span></div><div class="bar"><i style="width:90%"></i></div></div>
+        <div class="skill-row"><div class="top"><span>用户研究与分层</span><span>85%</span></div><div class="bar"><i style="width:85%"></i></div></div>
+        <div class="skill-row"><div class="top"><span>数据体系与 SQL</span><span>88%</span></div><div class="bar"><i style="width:88%"></i></div></div>
+        <div class="skill-row"><div class="top"><span>AI 工作流搭建</span><span>80%</span></div><div class="bar"><i style="width:80%"></i></div></div>
+      </div>
+      <div>
+        <span class="pill gray" style="background:#222633;color:#aeb4bf">工具集 / TOOLBOX</span>
+        <div class="tool-tags" style="margin-top:12px">
+          <span>Shopify</span><span>Amazon SellerCentral</span><span>卖家精灵</span><span>GA4</span>
+          <span>Axure</span><span>Figma</span><span>墨刀</span><span>XMind</span><span>Jira</span><span>Confluence</span><span>TAPD</span>
+          <span>Office 软件</span><span>Excel</span><span>PowerPoint</span><span>Visio</span>
+          <span>SQL</span><span>Python</span><span>Tableau</span><span>Power BI</span>
+          <span>ChatGPT</span><span>Claude</span><span>workbuddy</span><span>Midjourney</span><span>Perplexity</span><span>Coze</span><span>Dify</span>
+        </div>
+        <p class="note">以上工具均在项目中有实际使用痕迹，不是清单式罗列。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section class="contact" id="contact">
+    <div class="label">08 / LET'S TALK</div>
+    <h2>Work with <span class="blue">Me.</span></h2>
+    <p class="sub">一起打造值得上线的东西。如果你正在找一位把市场判断、用户增长与数据经营串成一条链的跨境产品负责人，欢迎聊聊岗位或独立站增长合作——我会尽快回复。</p>
+    <div class="contact-grid">
+      <button class="contact-card" type="button" data-contact="email">
+        <span class="ic">@</span><span><small>EMAIL</small><b>1211183361@qq.com</b></span><span class="arrow">↗</span>
+      </button>
+      <button class="contact-card" type="button" data-contact="wechat">
+        <span class="ic">We</span><span><small>WECHAT</small><b>扫码添加 · 点击查看二维码</b></span><span class="arrow">↗</span>
+      </button>
+      <button class="contact-card" type="button" data-contact="resume">
+        <span class="ic">in</span><span><small>RESUME</small><b>简历 / 作品集完整版</b></span><span class="arrow">↗</span>
+      </button>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div><a href="#about">关于我</a><a href="#cases">精选案例</a><a href="#work">更多作品</a><a href="AI_viedo_page.html">AI 作品集</a><a href="AI_viedo_page.html" style="margin-left:4px">└ AI 短视频作品集</a><a href="#contact">联系</a></div>
+    <div>© 2026 Andrea · 跨境产品负责人 · 作品集 v1.0</div>
+  </div>
+
+</div>
+
+<!-- 联系方式弹窗 -->
+<div class="modal-mask" id="contactModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+  <div class="modal">
+    <button class="modal-close" type="button" id="modalClose" aria-label="关闭">×</button>
+    <h3 id="contactTitle">联系方式</h3>
+    <p class="modal-sub">扫码加微信，或直接发邮件——都欢迎。</p>
+    <div class="modal-body">
+      <div class="qr-box">
+        <svg id="qrSvg" viewBox="0 0 100 100" shape-rendering="crispEdges" role="img" aria-label="微信二维码占位"></svg>
+        <small>微信二维码（示例占位）<br>上线前请替换为真实二维码</small>
+      </div>
+      <div class="contact-list">
+        <div class="contact-item">
+          <b>邮箱</b>
+          <div class="val" id="emailVal">1211183361@qq.com</div>
+          <button class="btn primary sm" type="button" id="copyBtn" style="margin-top:8px">复制邮箱</button>
+        </div>
+        <div class="contact-item">
+          <b>微信</b>
+          <div class="val">扫左侧二维码添加</div>
+        </div>
+      </div>
+    </div>
+    <p class="modal-note">说明：二维码为视觉占位示例（不可扫描），请将真实微信二维码替换到 .qr-box 内；邮箱为页面明示联系方式。</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var cards=document.querySelectorAll('.contact-card'),
+      mask=document.getElementById('contactModal'),
+      closeBtn=document.getElementById('modalClose'),
+      copy=document.getElementById('copyBtn'),
+      svg=document.getElementById('qrSvg');
+
+  function open(){mask.classList.add('open');mask.setAttribute('aria-hidden','false')}
+  function hide(){mask.classList.remove('open');mask.setAttribute('aria-hidden','true')}
+
+  cards.forEach(function(card){
+    card.addEventListener('click',function(){
+      var kind=card.getAttribute('data-contact');
+      if(kind==='resume'){document.getElementById('contactTitle').textContent='简历与作品集';document.querySelector('.modal-sub').textContent='完整版可当面逐条对账，或发邮件索取。'}
+      else{document.getElementById('contactTitle').textContent='联系方式';document.querySelector('.modal-sub').textContent='扫码加微信，或直接发邮件——都欢迎。'}
+      open();
+    });
+  });
+  closeBtn.addEventListener('click',hide);
+  mask.addEventListener('click',function(e){if(e.target===mask)hide()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
+  copy.addEventListener('click',function(){
+    var text='1211183361@qq.com';
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){copy.textContent='已复制 ✓'});
+    }else{
+      var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');copy.textContent='已复制 ✓'}catch(e){copy.textContent='请手动复制'}
+      document.body.removeChild(ta);
+    }
+    setTimeout(function(){copy.textContent='复制邮箱'},2200);
+  });
+  if(svg){
+    var ns='http://www.w3.org/2000/svg';
+    function rect(x,y,w,h,f){var r=document.createElementNS(ns,'rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('fill',f);svg.appendChild(r)}
+    rect(0,0,100,100,'#fff');
+    [[2,2],[76,2],[2,76]].forEach(function(p){
+      rect(p[0],p[1],22,22,'#1b1b1b');rect(p[0]+3,p[1]+3,16,16,'#fff');rect(p[0]+6,p[1]+6,10,10,'#1b1b1b');
+    });
+    var seed=7;function rnd(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff}
+    for(var y=2;y<98;y+=4){for(var x=2;x<98;x+=4){
+      if(x<26&&y<26||x>74&&y<26||x<26&&y>74)continue;
+      if(rnd()>.52)rect(x,y,4,4,'#1b1b1b');
+    }}
+  }
+  document.documentElement.classList.add('js');
+  var rv=document.querySelectorAll('.card,.metric,.step,.time-item,.bar-block');
+  rv.forEach(function(el){el.classList.add('reveal')});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+    rv.forEach(function(el){io.observe(el)});
+  }else{rv.forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+
+<div class="modal-mask" id="projModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="projTitle">
+  <div class="modal proj-modal">
+    <button class="proj-close" type="button" id="projClose" aria-label="关闭">×</button>
+    <div class="proj-head"><div><h3 id="projTitle">项目预览</h3><p class="proj-sub"></p></div></div>
+    <div class="proj-body">
+      <div class="demo" data-panel="ship" hidden>
+        <div class="demo-bar ship"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">Shopify · Shipping &amp; Delivery</span></div>
+        <div class="demo-body">
+          <p class="demo-cap">配送时效选项</p>
+          <div class="d-opt-row"><div class="d-opt"><b>Economy</b><span>10–15 天</span></div><div class="d-opt on"><b>Standard</b><span>7–10 天</span></div><div class="d-opt"><b>Express</b><span>3 天</span></div></div>
+          <p class="demo-cap">500 件纸袋 · $582.07 运费算例</p>
+          <table class="d-tbl"><tr><th>计费口径</th><th>首重费率</th><th>续重费率</th><th>适用场景</th></tr><tr><td>按数量</td><td>$19.9</td><td>$34.99</td><td>轻小件走量</td></tr><tr><td>按金额</td><td>$29.99</td><td>$39.99</td><td>高客单兜底</td></tr></table>
+          <div class="d-call">两种计费口径差额 <b>$10+</b>，直接影响履约毛利</div>
+        </div>
+      </div>
+      <div class="demo" data-panel="ai" hidden>
+        <div class="demo-bar ai"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">AI Listing Workflow · 5 Steps</span></div>
+        <div class="demo-body">
+          <p class="demo-cap">5 步工作流</p>
+          <div class="d-flow"><div class="d-step"><i>1</i><b>评论抓取</b><span>Rivio / Amazon</span></div><div class="d-step"><i>2</i><b>痛点聚类</b><span>高频差评归因</span></div><div class="d-step"><i>3</i><b>卖点生成</b><span>对齐搜索词</span></div><div class="d-step"><i>4</i><b>多语言</b><span>EN / DE / JP</span></div><div class="d-step last"><i>5</i><b>人工校准</b><span>品牌调性兜底</span></div></div>
+          <div class="d-langs"><span>EN</span><span>DE</span><span>JP</span><span>UK</span><span class="ok">人工校准 ✓</span></div>
+          <div class="d-kpi-row"><div class="d-kpi"><span>单品调研</span><b>3 天 → 4h</b></div><div class="d-kpi"><span>月上新</span><b>6 → 18 款</b></div><div class="d-kpi"><span>覆盖语种</span><b>4 语种</b></div></div>
+        </div>
+      </div>
+      <div class="demo" data-panel="rfm" hidden>
+        <div class="demo-bar rfm"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">User Tags · RFM Segmentation</span></div>
+        <div class="demo-body">
+          <p class="demo-cap">RFM 客户价值九宫格</p>
+          <div class="d-rfm"><div class="d-grid"><i>流失客户</i><i>一般保持</i><i>重要挽留</i><i>一般发展</i><i>一般价值</i><i>重要发展</i><i>新客户</i><i>重要保持</i><i>重要价值</i></div><div class="d-mets"><div class="d-met"><span>意向付费</span><b>+14%</b></div><div class="d-met"><span>季度续费率</span><b>+6.7pt</b></div><div class="d-met"><span>标签维度</span><b>3</b></div></div></div>
+          <div class="d-note">用户 / 订单 / 场景三维标签 · <b>50+ 报表</b>沉淀为可复用口径</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var mask=document.getElementById('projModal'),
+      closeBtn=document.getElementById('projClose'),
+      covers=document.querySelectorAll('.work-cover');
+  function show(key,title,sub){
+    document.getElementById('projTitle').textContent=title;
+    document.querySelector('.proj-sub').textContent=sub;
+    document.querySelectorAll('.demo[data-panel]').forEach(function(el){el.hidden=(el.getAttribute('data-panel')!==key)});
+    mask.classList.add('open');mask.setAttribute('aria-hidden','false');
+  }
+  function hide(){mask.classList.remove('open');mask.setAttribute('aria-hidden','true')}
+  covers.forEach(function(c){
+    c.addEventListener('click',function(){show(c.getAttribute('data-demo'),c.getAttribute('data-title'),c.getAttribute('data-sub'))});
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(c.getAttribute('data-demo'),c.getAttribute('data-title'),c.getAttribute('data-sub'))}});
+  });
+  closeBtn.addEventListener('click',hide);
+  mask.addEventListener('click',function(e){if(e.target===mask)hide()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mask.classList.contains('open'))hide()});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Andrea 的 AI 短视频作品集：用生成式 AI 完成脚本、分镜、生成、配音到成片的全流程，12 支在库成片，6 支精选。">
+<title>AI 短视频作品集 · Andrea</title>
+<style>
+
+:root{
+  --ink:#111a2e;
+  --muted:#6b7688;
+  --blue:#3b5bff;
+  --blue-d:#1e3ae8;
+  --blue-l:#eef2ff;
+  --violet:#7c3aed;
+  --cyan:#0891b2;
+  --amber:#f59e0b;
+  --rose:#e11d48;
+  --cream:#f7f9fc;
+  --paper:#fff;
+  --line:#e5eaf2;
+  --dark:#0c1426;
+  --dark-2:#121e38;
+  --dark-line:#273654;
+  --shadow:0 14px 40px -18px rgba(17,26,46,.25);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#dfe5f0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font:inherit}
+.page{max-width:1180px;margin:0 auto;background:var(--paper);box-shadow:0 30px 80px -30px rgba(15,23,42,.45);overflow:hidden}
+
+/* 顶部品牌条 */
+.sub-bar{background:linear-gradient(90deg,#0c1426,#16264a 58%,#0c1426);color:#b9c6dd;padding:11px 30px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;letter-spacing:.03em}
+.sub-bar b{color:#fff;font-weight:850}
+.sub-bar a{color:#93b4ff;font-weight:800}
+.sub-bar a:hover{color:#fff}
+
+/* 导航 */
+nav{position:sticky;top:0;z-index:60;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:15px;letter-spacing:-.01em}
+.brand .mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 6px 14px -5px rgba(59,91,255,.7)}
+.brand small{display:block;font-size:9px;font-weight:700;color:var(--muted);letter-spacing:.08em}
+.nav-links{display:flex;gap:3px;align-items:center;flex-wrap:wrap;font-size:11px;font-weight:700;color:#4b5568}
+.nav-links a{padding:7px 11px;border-radius:999px;transition:.2s}
+.nav-links a:hover{color:var(--blue);background:var(--blue-l)}
+.nav-links a.active{background:var(--blue-l);color:var(--blue)}
+.nav-cta{background:linear-gradient(135deg,var(--ink),#243a66);color:#fff;padding:9px 17px;border-radius:999px;font-size:11px;font-weight:800;box-shadow:0 8px 18px -8px rgba(17,26,46,.7);transition:.2s}
+.nav-cta:hover{transform:translateY(-2px);color:#fff}
+
+/* 通用 */
+section{padding:76px 64px;position:relative}
+.label{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:850;letter-spacing:.14em;color:var(--blue);text-transform:uppercase;margin-bottom:14px}
+.label::before{content:"";width:24px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--violet));display:block}
+h2{font-size:36px;line-height:1.25;letter-spacing:-.035em;margin:0 0 8px;font-weight:900}
+.sub-en{color:var(--blue);font-size:13px;font-weight:800;margin:0 0 12px}
+.sec-desc{color:var(--muted);font-size:12px;max-width:720px;margin:0 0 36px}
+.blue{color:var(--blue)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -20px rgba(17,26,46,.28);border-color:#cfd9f5}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--blue-l);color:var(--blue);font-size:10px;font-weight:850;padding:5px 12px}
+.pill.gray{background:#f1f4f9;color:#67748c}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:11px;padding:11px 21px;font-size:12px;font-weight:850;transition:.22s;white-space:nowrap}
+.btn.primary{background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;box-shadow:0 10px 22px -8px rgba(59,91,255,.7)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px -8px rgba(59,91,255,.75)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:#fff}
+.btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn.sm{padding:8px 15px;font-size:10px;border-radius:9px}
+.copy{font-size:12px;line-height:1.85;color:#546074;margin:0 0 10px}
+.copy:last-child{margin-bottom:0}
+.copy strong{color:var(--ink)}
+.copy .hl{color:var(--blue);font-weight:850}
+.note{font-size:10px;color:var(--muted);line-height:1.75;margin:16px 0 0}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#64708a;border-bottom:1px dashed var(--line);padding:5px 0}
+.kv b{color:var(--ink)}
+.subhead{display:flex;align-items:center;gap:11px;font-size:16px;font-weight:900;letter-spacing:-.015em;margin:42px 0 18px;flex-wrap:wrap}
+.subhead::before{content:"";width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,var(--blue),var(--violet));display:block;flex:0 0 auto;box-shadow:0 5px 12px -5px rgba(59,91,255,.7)}
+.subhead span{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:0}
+
+/* 面包屑 */
+.crumb{padding:16px 64px 0;font-size:10px;color:var(--muted);background:linear-gradient(180deg,#fbfcff,#fff)}
+.crumb a:hover{color:var(--blue)}
+.crumb span{margin:0 7px;color:#c2cad9}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 10% -10%,#e0e7ff,transparent 65%),radial-gradient(700px 420px at 100% 100%,#fae8ff,transparent 60%),linear-gradient(135deg,#f8fafc,#f1f5ff);padding:40px 64px 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(59,91,255,.16) 1px,transparent 1px);background-size:22px 22px;opacity:.5;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:47px;line-height:1.14;letter-spacing:-.05em;margin:16px 0 14px;font-weight:900}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#3b5bff,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lead{font-size:14px;font-weight:800;margin:0 0 14px}
+.hero-lead span{color:var(--blue)}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.hero-tags span{border:1px solid rgba(59,91,255,.18);background:rgba(255,255,255,.82);border-radius:999px;padding:6px 13px;font-size:10px;font-weight:800;color:#4a5570;box-shadow:0 4px 12px -8px rgba(17,26,46,.35)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Hero 播放器 */
+.hero-visual{position:relative}
+.reel{position:relative;height:372px;border-radius:22px;overflow:hidden;background:#0b0c10;border:1px solid rgba(15,23,42,.12);box-shadow:0 30px 70px -26px rgba(30,58,138,.55);cursor:pointer}
+.reel:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.reel-slides{position:absolute;inset:0}
+.reel-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.3s ease}
+.reel-slide img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.reel-slide.on{opacity:1}
+.reel-slide.on img{animation:kb 7s ease-out forwards}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.15)}}
+.reel-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,10,.3) 0%,rgba(6,7,10,.04) 40%,rgba(6,7,10,.86) 100%)}
+.reel-top{position:absolute;top:15px;left:17px;right:17px;display:flex;align-items:center;justify-content:space-between}
+.reel-dots{display:flex;gap:5px}
+.reel-dots i{width:8px;height:8px;border-radius:50%;display:block;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.reel-dots i:nth-child(1){background:#ff6b6b}.reel-dots i:nth-child(2){background:#ffc93c}.reel-dots i:nth-child(3){background:#49c98b}
+.reel-live{display:inline-flex;align-items:center;gap:7px;font-size:9px;font-weight:850;letter-spacing:.14em;color:rgba(255,255,255,.88);background:rgba(8,9,11,.42);border:1px solid rgba(255,255,255,.18);padding:6px 10px;border-radius:999px;backdrop-filter:blur(8px)}
+.reel-live b{width:6px;height:6px;border-radius:50%;background:#ff4d6d;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.reel-meta{position:absolute;left:26px;bottom:24px;max-width:68%}
+.reel-eyebrow{display:block;font-size:9px;font-weight:850;letter-spacing:.16em;color:#aebcff;margin-bottom:8px}
+.reel-title{margin:0;color:#fff;font-size:20px;font-weight:900;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.reel-play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:62px;height:62px;display:grid;place-items:center}
+.reel-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.8);opacity:0}}
+.reel-tri{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.94);box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .25s ease}
+.reel-tri::after{content:"";width:0;height:0;margin-left:4px;border-left:17px solid #3b5bff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.reel:hover .reel-tri{transform:scale(1.08)}
+.reel-dock{position:absolute;right:24px;bottom:26px;display:flex;gap:7px;z-index:3}
+.reel-dot{width:22px;height:4px;border:0;border-radius:999px;background:rgba(255,255,255,.28);cursor:pointer;padding:0;transition:.3s}
+.reel-dot.on{width:34px;background:linear-gradient(90deg,#3b5bff,#6d8bff)}
+
+/* 信息条 */
+.meta-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta-bar div{background:#fff;padding:14px 20px}
+.meta-bar small{display:block;font-size:9px;color:var(--muted);letter-spacing:.08em;font-weight:800;margin-bottom:3px}
+.meta-bar b{font-size:11px;font-weight:850}
+
+/* 桥接 */
+.bridge{background:#fff}
+.bridge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bridge-card{padding:22px 22px 22px 26px;border-radius:15px;border:1px solid var(--line);background:linear-gradient(135deg,#fff,#f8faff);position:relative;overflow:hidden}
+.bridge-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--blue),var(--violet))}
+.bridge-card:nth-child(2)::before{background:linear-gradient(180deg,var(--cyan),var(--blue))}
+.bridge-card:nth-child(3)::before{background:linear-gradient(180deg,var(--amber),var(--rose))}
+.bridge-card .pill{margin-bottom:10px}
+.bridge-card h4{font-size:15px;margin:0 0 8px;font-weight:850}
+.bridge-card p{font-size:11.5px;color:#546074;margin:0 0 10px;line-height:1.8}
+.bridge-card .kv:last-child{border-bottom:0}
+.quote-block{margin-top:22px;padding:24px 28px;border-radius:16px;background:linear-gradient(120deg,#0f172a,#1e293b);color:#fff;position:relative;overflow:hidden}
+.quote-block p{margin:0;font-size:17px;font-weight:850;letter-spacing:-.01em;line-height:1.6;max-width:760px}
+.quote-block small{display:block;margin-top:8px;font-size:10px;color:#bac6dd;font-weight:600;letter-spacing:.02em}
+
+/* 精选作品 */
+.films{background:linear-gradient(180deg,#fafbfc,#f5f7ff)}
+.film-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.film-card{overflow:hidden;padding:0;display:flex;flex-direction:column}
+.film-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b0c10;cursor:pointer}
+.film-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.film-card:hover .film-thumb img{transform:scale(1.05)}
+.film-thumb:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.film-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,10,.18),transparent 42%,rgba(6,7,10,.55));pointer-events:none}
+.film-play{position:absolute;right:14px;bottom:14px;z-index:2;width:44px;height:44px;border-radius:50%;background:rgba(10,12,18,.62);border:1px solid rgba(255,255,255,.55);display:grid;place-items:center;backdrop-filter:blur(6px);transition:.25s}
+.film-play::after{content:"";width:0;height:0;margin-left:3px;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.film-thumb:hover .film-play{background:rgba(59,91,255,.95);transform:scale(1.1)}
+.film-body{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column}
+.film-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.film-body h4{font-size:18px;margin:0 0 10px;letter-spacing:-.02em;line-height:1.4;font-weight:900}
+.film-brief{font-size:11.5px;color:#546074;line-height:1.85;margin:0 0 12px;padding-left:12px;border-left:3px solid var(--blue-l)}
+.film-points{margin:0 0 12px;padding-left:15px;font-size:11px;color:#5a6678;line-height:1.9}
+.film-points li{margin-bottom:3px}
+.film-points li::marker{color:var(--blue)}
+.film-reuse{font-size:10.5px;line-height:1.75;color:#3b4a68;background:var(--blue-l);border-radius:10px;padding:9px 12px;margin:0 0 14px}
+.film-reuse b{color:var(--blue)}
+.film-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.film-foot small{font-size:9px;color:var(--muted);letter-spacing:.06em;font-weight:800}
+.film-foot a{color:var(--blue);font-size:10px;font-weight:850}
+.film-foot a:hover{text-decoration:underline}
+
+/* 方法 */
+.pipe{background:#fff}
+.pipe-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.pipe-grid.four{grid-template-columns:repeat(4,1fr)}
+.pipe-card{padding:18px 16px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#f8faff);position:relative;overflow:hidden}
+.pipe-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--blue),var(--violet))}
+.pipe-card:nth-child(1)::before{background:linear-gradient(90deg,#1e3a8a,#3b5bff)}
+.pipe-card:nth-child(2)::before{background:linear-gradient(90deg,#4c1d95,#7c3aed)}
+.pipe-card:nth-child(3)::before{background:linear-gradient(90deg,#0e7490,#0891b2)}
+.pipe-card:nth-child(4)::before{background:linear-gradient(90deg,#b45309,#f59e0b)}
+.pipe-card:nth-child(5)::before{background:linear-gradient(90deg,#9f1239,#e11d48)}
+.pipe-card .n{font-size:22px;font-weight:900;letter-spacing:-.04em;background:linear-gradient(120deg,#3b5bff,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.pipe-card .en{font-size:9px;letter-spacing:.1em;color:var(--muted);font-weight:800;text-transform:uppercase;margin:2px 0 10px}
+.pipe-card h4{font-size:13px;margin:0 0 6px;font-weight:850}
+.pipe-card p{font-size:10px;color:var(--muted);margin:0;line-height:1.7}
+
+.decision{margin-top:26px;background:linear-gradient(120deg,#0f172a,#1e293b);border-radius:16px;padding:24px 26px;color:#fff}
+.decision h4{font-size:14px;margin:0 0 4px;font-weight:850;color:#fff}
+.decision .dh{font-size:10px;color:#9fb0cc;margin:0 0 12px}
+.decision details{border-top:1px solid rgba(147,180,255,.18);padding:11px 0}
+.decision details:last-child{padding-bottom:0}
+.decision summary{cursor:pointer;font-size:11.5px;font-weight:800;list-style:none;position:relative;padding-right:26px;color:#e8edf7}
+.decision summary::-webkit-details-marker{display:none}
+.decision summary::after{content:"+";position:absolute;right:2px;top:-2px;color:#8fa8ff;font-size:16px;font-weight:400}
+.decision details[open] summary::after{content:"-"}
+.decision details p{font-size:11px;color:#bac6dd;margin:9px 0 0;line-height:1.85}
+.decision details p b{color:#fff}
+
+/* 深色：能力与工具 */
+.dark{background:radial-gradient(700px 400px at 100% 0%,rgba(30,58,138,.42),transparent 60%),radial-gradient(500px 400px at 0% 100%,rgba(124,58,237,.22),transparent 60%),var(--dark);color:#fff;overflow:hidden}
+.dark .sub-en{color:#93b4ff}
+.dark .sec-desc{color:#9aa8c2}
+.dark .label{color:#93b4ff}
+.dark .label::before{background:linear-gradient(90deg,#3b5bff,#7c3aed)}
+.dark .note{color:#96a3bd}
+.tool-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+.skill-row{margin-bottom:14px}
+.skill-row .top{display:flex;justify-content:space-between;font-size:10px;margin-bottom:6px;color:#c9d3e6}
+.bar{height:7px;border-radius:999px;background:#1c2740;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3b5bff,#7c3aed);border-radius:999px;box-shadow:0 0 12px rgba(59,91,255,.45);transform:scaleX(0);transform-origin:left center;transition:transform 1.2s cubic-bezier(.22,.8,.32,1)}
+.dark.in .bar i{transform:scaleX(1)}
+.cap-list{display:flex;flex-direction:column;gap:9px}
+.cap-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--dark-2);border:1px solid var(--dark-line);border-radius:12px}
+.cap-item .ic{width:32px;height:32px;border-radius:9px;background:rgba(59,91,255,.28);color:#9db0ff;display:grid;place-items:center;flex:0 0 auto}
+.cap-item strong{display:block;font-size:11.5px;color:#eef0f7}
+.cap-item small{display:block;font-size:9.5px;color:#8a96ae}
+.cap-item .bg{margin-left:auto;font-size:9px;padding:5px 9px;border-radius:7px;background:rgba(59,91,255,.22);color:#9db0ff;white-space:nowrap}
+.cap-item .bg.g{background:rgba(21,168,120,.2);color:#5ed6ac}
+.tool-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tool-tags span{border:1px solid var(--dark-line);border-radius:999px;padding:6px 12px;font-size:10px;color:#c9d3e6;background:#151f38;transition:.2s}
+.tool-tags span:hover{border-color:#5b7cff;color:#fff;background:#1c2a4a}
+
+/* 数据 */
+.metrics{background:#fff}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.metric{padding:26px;border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .28s,box-shadow .28s}
+.metric:hover{transform:translateY(-4px);box-shadow:0 24px 50px -20px rgba(17,26,46,.28)}
+.metric::before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--blue),var(--violet))}
+.metric:nth-child(2)::before{background:linear-gradient(90deg,var(--cyan),var(--blue))}
+.metric:nth-child(3)::before{background:linear-gradient(90deg,var(--amber),var(--rose))}
+.metric .num{font-size:46px;font-weight:900;letter-spacing:-.055em;line-height:1.05;background:linear-gradient(120deg,#3b5bff,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric:nth-child(2) .num{background:linear-gradient(120deg,#0891b2,#3b5bff);-webkit-background-clip:text;color:transparent}
+.metric:nth-child(3) .num{background:linear-gradient(120deg,#f59e0b,#e11d48);-webkit-background-clip:text;color:transparent}
+.metric .num small{font-size:20px}
+.metric h4{font-size:12px;margin:10px 0 6px;font-weight:850}
+.metric p{font-size:10px;color:var(--muted);margin:0}
+.metric-strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.metric-strip div{padding:16px;text-align:center;border-right:1px solid var(--line)}
+.metric-strip div:last-child{border-right:0}
+.metric-strip div:nth-child(1){background:linear-gradient(135deg,#eef2ff,#e0e7ff)}
+.metric-strip div:nth-child(2){background:linear-gradient(135deg,#f5f3ff,#ede9fe)}
+.metric-strip div:nth-child(3){background:linear-gradient(135deg,#ecfeff,#d5f5fa)}
+.metric-strip div:nth-child(4){background:linear-gradient(135deg,#fffbeb,#fef3c7)}
+.metric-strip b{display:block;font-size:21px;color:var(--ink);letter-spacing:-.03em;font-weight:900}
+.metric-strip span{font-size:10px;color:var(--muted)}
+
+/* 合作与交付 */
+.deal{background:linear-gradient(180deg,#f7f9fc,#eef2ff);overflow:hidden}
+.deal::before{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.1),transparent 70%);pointer-events:none}
+.deal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.deal-card{padding:22px;display:flex;flex-direction:column}
+.deal-card .ic{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;margin-bottom:14px;box-shadow:0 9px 20px -8px rgba(59,91,255,.75)}
+.deal-card:nth-child(2) .ic{background:linear-gradient(135deg,#4c1d95,#7c3aed)}
+.deal-card:nth-child(3) .ic{background:linear-gradient(135deg,var(--cyan),var(--blue))}
+.deal-card:nth-child(4) .ic{background:linear-gradient(135deg,var(--amber),var(--rose))}
+.deal-card h4{font-size:15px;margin:0 0 8px;font-weight:850}
+.deal-card .who{font-size:10px;color:var(--blue);font-weight:850;letter-spacing:.03em;margin:0 0 12px}
+.deal-card ul{margin:0 0 14px;padding-left:15px;font-size:10.5px;color:#5a6678;line-height:1.8}
+.deal-card li{margin-bottom:4px}
+.deal-card li::marker{color:var(--blue)}
+.deal-card .kv{border-bottom-style:solid;margin-top:auto}
+.deal-card .kv:last-child{border-bottom:0}
+
+/* FAQ */
+.faq{background:#fff}
+.faq-list{max-width:940px}
+.faq details{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px;background:linear-gradient(135deg,#fff,#f9fbff);transition:border-color .2s}
+.faq details[open]{border-color:#cfd9f5;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;font-size:13px;font-weight:850;list-style:none;position:relative;padding-right:28px;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:-1px;width:20px;height:20px;border-radius:6px;background:var(--blue-l);color:var(--blue);font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.faq details[open] summary::after{content:"−"}
+.faq details p{font-size:11.5px;color:#546074;line-height:1.9;margin:12px 0 0}
+
+/* 联系 */
+.contact{background:radial-gradient(600px 300px at 80% 0%,rgba(30,58,138,.5),transparent 65%),linear-gradient(135deg,#101b34,#0c1426);border-top:1px solid var(--dark-line)}
+.contact h2{font-size:46px;letter-spacing:-.05em;margin-bottom:10px;font-weight:900;color:#fff}
+.contact h2 .blue{background:linear-gradient(120deg,#93b4ff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.contact .sub{color:#aab6cd;font-size:13px;margin:0 0 32px;max-width:760px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.contact-card{border:1px solid var(--dark-line);border-radius:15px;padding:18px;background:linear-gradient(135deg,#16223d,#101a30);display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:.25s}
+.contact-card:hover{border-color:#5b7cff;transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(59,91,255,.5)}
+.contact-card .ic{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#243a66,#1c2a4a);color:#93b4ff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex:0 0 auto}
+.contact-card small{display:block;font-size:9px;color:#8f9db8;letter-spacing:.06em}
+.contact-card b{font-size:11px;color:#e8edf7;word-break:break-all}
+.contact-card .arrow{margin-left:auto;color:#93b4ff;font-size:12px}
+
+/* 上一页 / 下一页 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#0f172a;border-top:1px solid var(--dark-line)}
+.pager a{background:#0c1426;padding:22px 64px;display:flex;flex-direction:column;gap:4px;transition:.2s}
+.pager a:hover{background:#141f38}
+.pager a:last-child{text-align:right;align-items:flex-end}
+.pager small{font-size:9px;color:#8f9db8;letter-spacing:.08em;font-weight:800}
+.pager b{font-size:13px;font-weight:850;color:#e8edf7}
+
+.foot{padding:22px 40px;border-top:1px solid var(--dark-line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#8794ae;font-size:10px;background:#0a1122}
+.foot a{margin-right:14px}
+.foot a:hover{color:#fff}
+
+/* 弹窗 */
+.modal-mask{display:none;position:fixed;inset:0;background:rgba(9,14,28,.82);backdrop-filter:blur(8px);z-index:200;align-items:center;justify-content:center;padding:20px}
+.modal-mask.open{display:flex}
+.modal{background:#fff;border-radius:20px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(9,14,28,.4);max-width:440px;width:100%;padding:28px;position:relative}
+.modal h3{font-size:20px;margin:0 0 6px;letter-spacing:-.02em;font-weight:900}
+.modal-sub{font-size:11px;color:var(--muted);margin:0 0 20px}
+.modal-close{position:absolute;right:14px;top:12px;width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:18px;font-weight:800;line-height:1;cursor:pointer;color:var(--muted)}
+.modal-close:hover{background:var(--blue-l);color:var(--blue)}
+.modal-body{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:start}
+.qr-box{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;text-align:center}
+.qr-box svg{width:100%;height:auto;display:block}
+.qr-box small{display:block;font-size:9px;color:var(--muted);margin-top:6px;line-height:1.5}
+.contact-list{display:flex;flex-direction:column;gap:14px}
+.contact-item b{display:block;font-size:10px;color:var(--muted);letter-spacing:.06em;margin-bottom:4px}
+.contact-item .val{font-size:12px;font-weight:800;word-break:break-all}
+.modal-note{font-size:10px;color:var(--muted);margin:18px 0 0;line-height:1.6}
+
+/* 视频灯箱 */
+.video-mask{display:none;position:fixed;inset:0;z-index:210;background:rgba(4,5,8,.84);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:32px}
+.video-mask.open{display:flex}
+.video-dialog{width:min(92vw,620px);position:relative}
+.video-dialog video{display:block;width:100%;max-height:80vh;background:#000;border-radius:14px;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.video-close{position:absolute;top:-44px;right:0;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.video-close:hover{background:rgba(255,255,255,.22)}
+.video-tip{margin-top:12px;text-align:center;font-size:10px;color:rgba(255,255,255,.55);letter-spacing:.02em}
+
+/* 滚动淡入 */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .reel-slide.on img,.reel-live b,.reel-ring{animation:none !important}
+  .bar i{transform:scaleX(1) !important}
+}
+
+@media(max-width:1000px){
+  .sub-entry{grid-template-columns:1fr}
+  .sub-entry-visual{min-height:180px;order:-1}
+  .sub-entry-visual::after{background:linear-gradient(180deg,rgba(16,28,55,.15),rgba(16,28,55,.75))}
+  .hero{grid-template-columns:1fr;gap:34px;padding:32px 32px 44px}
+  .reel{height:320px}
+  .bridge-grid,.film-grid,.pipe-grid,.deal-grid,.metric-grid,.contact-grid,.tool-grid{grid-template-columns:1fr 1fr}
+  .pipe-grid,.pipe-grid.four{grid-template-columns:repeat(2,1fr)}
+  .deal-grid{grid-template-columns:1fr 1fr}
+  .metric-strip{grid-template-columns:repeat(2,1fr)}
+  .metric-strip div:nth-child(2){border-right:0}
+  .meta-bar{grid-template-columns:1fr 1fr 1fr}
+  section{padding:56px 32px}
+  .crumb{padding:14px 32px 0}
+  nav{padding:0 24px}
+  .nav-links{display:none}
+  .pager a{padding:20px 32px}
+}
+@media(max-width:640px){
+  .hero h1{font-size:34px}
+  h2{font-size:28px}
+  .contact h2{font-size:34px}
+  .film-grid,.bridge-grid,.pipe-grid,.pipe-grid.four,.deal-grid,.metric-grid,.contact-grid,.tool-grid{grid-template-columns:1fr}
+  section,.hero,.contact{padding:44px 22px}
+  .crumb{padding:12px 22px 0}
+  .meta-bar{grid-template-columns:1fr 1fr}
+  .metric-strip,.pager{grid-template-columns:1fr}
+  .metric-strip div{border-right:0;border-bottom:1px solid var(--line)}
+  .pager a{text-align:left;align-items:flex-start}
+  .modal-body{grid-template-columns:1fr;text-align:center}
+  .qr-box{max-width:160px;margin:0 auto}
+  .contact-list{align-items:center}
+  .reel{height:260px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 子页品牌条 -->
+  <div class="sub-bar">
+    <div><b>ANDREA</b>　作品集 · 04　｜　AI SHORT FILM　｜　产品经理的第二本作品集</div>
+    <div><a href="index.html">← 返回产品经理作品集</a></div>
+  </div>
+
+  <!-- 导航 -->
+  <nav>
+    <div class="brand"><span class="mark">AI</span><div>Andrea<small>AI SHORT FILM</small></div></div>
+    <div class="nav-links">
+      <a class="active" href="#top">概览</a>
+      <a href="#why">为什么做</a>
+      <a href="#films">精选成片</a>
+      <a href="#method">制作方法</a>
+      <a href="#skills">能力</a>
+      <a href="#numbers">数据</a>
+      <a href="#deal">合作</a>
+    </div>
+    <a class="nav-cta" href="index.html">返回主页 ↗</a>
+  </nav>
+
+  <div class="crumb"><a href="index.html">首页</a><span>/</span><a href="index.html#work">更多作品</a><span>/</span>AI 短视频作品集</div>
+
+  <!-- 首屏 -->
+  <header class="hero" id="top">
+    <div>
+      <span class="pill">AI SHORT FILM · 12 支在库 · 6 支精选</span>
+      <h1>一句灵感，<br>一支<em>会讲故事的短片</em>。</h1>
+      <p class="hero-lead">生成式 AI <span>×</span> 镜头语言 <span>×</span> 剪辑节奏</p>
+      <p class="copy" style="max-width:520px;margin-bottom:16px">我是 Andrea，产品经理，也是 AI 短视频创作者。这里是我用 AI 走完<span class="hl">脚本 → 分镜 → 生成 → 配音 → 成片</span>全流程的作品集：不靠堆素材，靠顺序和节奏把画面变成叙事。</p>
+      <div class="hero-tags">
+        <span>文生视频</span><span>图生视频</span><span>角色一致性</span><span>分镜脚本</span><span>智能剪辑</span><span>数字人口播</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#films">看精选成片</a>
+        <a class="btn ghost" href="#deal">合作与交付</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="reel" id="reel" role="button" tabindex="0" aria-label="播放精选成片：AI 作品一眼假？3 招让画面有呼吸质感" data-video="网页素材/个人网站视频/视频33.mp4">
+        <div class="reel-slides" aria-hidden="true">
+          <div class="reel-slide on"><img src="assets/cover33_flare.png" alt="霓虹街头电影感画面"></div>
+          <div class="reel-slide"><img src="assets/cover44_boy.png" alt="彩色饮料罐中的男生广告画面"></div>
+          <div class="reel-slide"><img src="assets/cover55_look1.png" alt="时尚人像 AI 写真画面"></div>
+        </div>
+        <div class="reel-top"><span class="reel-dots"><i></i><i></i><i></i></span><span class="reel-live"><b></b>SHOW REEL</span></div>
+        <div class="reel-shade"></div>
+        <div class="reel-meta">
+          <span class="reel-eyebrow" id="reelEyebrow">01 / 03 · AI CINEMATIC</span>
+          <h3 class="reel-title" id="reelTitle">呼吸质感电影短片</h3>
+        </div>
+        <span class="reel-play" aria-hidden="true"><span class="reel-ring"></span><span class="reel-tri"></span></span>
+        <div class="reel-dock" aria-label="切换封面">
+          <button type="button" class="reel-dot on" data-index="0" aria-label="第 1 张封面"></button>
+          <button type="button" class="reel-dot" data-index="1" aria-label="第 2 张封面"></button>
+          <button type="button" class="reel-dot" data-index="2" aria-label="第 3 张封面"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="meta-bar">
+    <div><small>角色</small><b>编导 / 生成 / 剪辑 一人完成</b></div>
+    <div><small>题材</small><b>商品广告 · 超现实 · 写真 · 电影感</b></div>
+    <div><small>工具</small><b>Runway · 可灵 · MJ · CapCut</b></div>
+    <div><small>单条周期</small><b>5 天 → 1 天</b></div>
+    <div><small>月产出</small><b>10 条 → 22 条</b></div>
+  </div>
+
+  <!-- 01 为什么做 -->
+  <section class="bridge" id="why">
+    <div class="label">01 / WHY A SECOND PORTFOLIO</div>
+    <h2>产品经理的第二个作品集</h2>
+    <p class="sub-en">能力延伸 / Why Video</p>
+    <p class="sec-desc">做产品和做片子，用的是同一套方法：先定义「什么算好」，再拆成可验证的镜头。区别只是交付物从功能变成了情绪。</p>
+
+    <div class="bridge-grid">
+      <div class="bridge-card reveal">
+        <span class="pill">MARKETING</span>
+        <h4>内容即渠道</h4>
+        <p>独立站的增长靠素材供给：素材从「等拍摄」变成「当天出」，投放和上新才有节奏可打。这套能力和主站的营销增长是一条链。</p>
+        <div class="kv"><span>月产出</span><b>10 → 22 条</b></div>
+        <div class="kv"><span>单条周期</span><b>5 天 → 1 天</b></div>
+      </div>
+      <div class="bridge-card reveal">
+        <span class="pill gray">WORKFLOW</span>
+        <h4>工作流同源</h4>
+        <p>和主站那套 5 步 AI 工作流是同一副骨架：抓样本 → 聚类痛点 → 生成方案 → 本地化 → 人工校准。只是把「文案」换成「镜头」。</p>
+        <div class="kv"><span>链路</span><b>5 步 · 可复用</b></div>
+        <div class="kv"><span>校准</span><b>AI 产出不直接上线</b></div>
+      </div>
+      <div class="bridge-card reveal">
+        <span class="pill gray">USER</span>
+        <h4>用户视角叙事</h4>
+        <p>九年产品训练出的惯性：脚本先回答「这条给谁看、看完做什么、投在哪」，再谈画面。前 3 秒不是审美问题，是留存问题。</p>
+        <div class="kv"><span>起点</span><b>受众与场景</b></div>
+        <div class="kv"><span>终点</span><b>一个可复述的记忆点</b></div>
+      </div>
+    </div>
+
+    <div class="quote-block reveal">
+      <p>画面负责让人停下，结构负责让人记住。AI 只是把「试错」的成本压到了可以随手试的地步。</p>
+      <small>WORKING PRINCIPLE · 先想清楚要讲什么，再决定用什么画面讲</small>
+    </div>
+  </section>
+
+  <!-- 02 精选成片 -->
+  <section class="films" id="films">
+    <div class="label">02 / SELECTED FILMS</div>
+    <h2>精选成片 · 6 支</h2>
+    <p class="sub-en">逐片拆解 / Film by Film</p>
+    <p class="sec-desc">每张卡固定四段：命题 → 解法 → 可复用动作 → 成片。点击封面直接播放；母版为 MOV，建议用 Safari 或 Chrome 观看。</p>
+
+    <div class="film-grid">
+
+      <article class="card film-card reveal">
+        <div class="film-thumb" data-video="网页素材/个人网站视频/视频11.mov" role="button" tabindex="0" aria-label="播放成片：AI 出图不稳？商品精准设计心法">
+          <img src="assets/work-1.png" alt="口红产品 AI 设计横版封面" loading="lazy">
+          <span class="film-play" aria-hidden="true"></span>
+        </div>
+        <div class="film-body">
+          <div class="film-tags"><span class="pill">AI 商品影像</span><span class="pill gray">电商素材</span></div>
+          <h4>AI 出图不稳？商品精准设计心法</h4>
+          <p class="film-brief">给一支口红做横版商品片，要求「产品占比、品牌色、光影质感」三件事同时可控——难点不是好看，是每次都一样好看。</p>
+          <ul class="film-points">
+            <li>先用参考图锁构图：产品居中、45° 侧光、留白位置固定</li>
+            <li>提示词只改材质与背景，主体描述词一个字都不动</li>
+            <li>一次出 8 版选 1 版，再进后期统一调色</li>
+          </ul>
+          <p class="film-reuse"><b>可复用：</b>商品片「锁构图 → 变材质 → 批量选」三段式，换品类直接套。</p>
+          <div class="film-foot"><small>FILM 01 · AI PRODUCT IMAGING · 16:9</small><a href="#deal">同类需求 →</a></div>
+        </div>
+      </article>
+
+      <article class="card film-card reveal">
+        <div class="film-thumb" data-video="网页素材/个人网站视频/视频22.mov" role="button" tabindex="0" aria-label="播放成片：1 招搞定超现实广告创意">
+          <img src="assets/work-2.png" alt="冰淇淋降落伞超现实广告横版封面" loading="lazy">
+          <span class="film-play" aria-hidden="true"></span>
+        </div>
+        <div class="film-body">
+          <div class="film-tags"><span class="pill">超现实创意</span><span class="pill gray">广告</span></div>
+          <h4>1 招搞定超现实广告创意</h4>
+          <p class="film-brief">让普通商品在 3 秒内进入「不可能的场景」，但产品本体必须一眼可认——超现实最容易翻车的地方就是产品变形。</p>
+          <ul class="film-points">
+            <li>场景与产品分两段生成，后期合成，产品始终由原图驱动</li>
+            <li>两段用同一光位，靠影子对齐，合成才不飘</li>
+            <li>镜头只保留一个「反常识动作」，其余交给景深</li>
+          </ul>
+          <p class="film-reuse"><b>可复用：</b>「产品不动、场景疯」——最省算力、最稳的超现实公式。</p>
+          <div class="film-foot"><small>FILM 02 · SURREAL AD · 16:9</small><a href="#deal">同类需求 →</a></div>
+        </div>
+      </article>
+
+      <article class="card film-card reveal">
+        <div class="film-thumb" data-video="网页素材/个人网站视频/视频55.mov" role="button" tabindex="0" aria-label="播放成片：AI 写真自由">
+          <img src="assets/work-3.png" alt="时尚女生 AI 写真横版封面" loading="lazy">
+          <span class="film-play" aria-hidden="true"></span>
+        </div>
+        <div class="film-body">
+          <div class="film-tags"><span class="pill">AI 人像</span><span class="pill gray">个人 IP</span></div>
+          <h4>AI 写真自由：90% 的人不知道的黑科技</h4>
+          <p class="film-brief">同一个人、同一张脸，换 4 套风格不换五官。人像是最容易被「AI 感」出卖的题材，所以一致性优先于风格。</p>
+          <ul class="film-points">
+            <li>先建角色参考集：正脸 / 侧脸 / 半侧各一张，固定身份</li>
+            <li>固定种子与描述词顺序，只替换服装、光线、场景三项</li>
+            <li>后期统一肤质与色调，批量出片才不会「每张都像别人」</li>
+          </ul>
+          <p class="film-reuse"><b>可复用：</b>角色一致性清单：参考图 + 固定词序 + 单变量替换。</p>
+          <div class="film-foot"><small>FILM 03 · AI PORTRAIT · 16:9</small><a href="#deal">同类需求 →</a></div>
+        </div>
+      </article>
+
+      <article class="card film-card reveal">
+        <div class="film-thumb" data-video="网页素材/个人网站视频/视频44.mov" role="button" tabindex="0" aria-label="播放成片：AI 零成本造爆款">
+          <img src="assets/work-4.png" alt="柠檬饮料罐水花广告横版封面" loading="lazy">
+          <span class="film-play" aria-hidden="true"></span>
+        </div>
+        <div class="film-body">
+          <div class="film-tags"><span class="pill">产品广告</span><span class="pill gray">信息流</span></div>
+          <h4>AI 零成本造爆款</h4>
+          <p class="film-brief">零拍摄预算，做一支能在信息流里站住的产品广告。没有明星、没有实拍，只能靠记忆点和节奏赢停留。</p>
+          <ul class="film-points">
+            <li>三个高记忆点镜头：水花、冰块、慢动作倒出</li>
+            <li>每个镜头只讲一件事，3 秒内必须看懂在卖什么</li>
+            <li>结尾 1 秒落品牌与卖点，不做多余转场</li>
+          </ul>
+          <p class="film-reuse"><b>可复用：</b>信息流三镜头公式：钩子 / 质感 / 落款。</p>
+          <div class="film-foot"><small>FILM 04 · PRODUCT AD · 16:9</small><a href="#deal">同类需求 →</a></div>
+        </div>
+      </article>
+
+      <article class="card film-card reveal">
+        <div class="film-thumb" data-video="网页素材/个人网站视频/视频66.mov" role="button" tabindex="0" aria-label="播放成片：1 招锁定 AI 写真集">
+          <img src="assets/work-5.png" alt="墨镜潮流女生写真横版封面" loading="lazy">
+          <span class="film-play" aria-hidden="true"></span>
+        </div>
+        <div class="film-body">
+          <div class="film-tags"><span class="pill">系列写真</span><span class="pill gray">批量化</span></div>
+          <h4>1 招锁定 AI 写真集</h4>
+          <p class="film-brief">15 分钟出 20 张同款写真，风格统一到能当系列封面。批量的难点不在单张，在「第 20 张还像第 1 张」。</p>
+          <ul class="film-points">
+            <li>先定「风格卡」：光比、色调、焦段三项写死</li>
+            <li>一个提示词模板跑批，只换姿势与背景</li>
+            <li>出片后统一调色与颗粒，批次感消失</li>
+          </ul>
+          <p class="film-reuse"><b>可复用：</b>系列内容的「风格卡 + 批处理 + 统一调色」流水线。</p>
+          <div class="film-foot"><small>FILM 05 · AI LOOKBOOK · 16:9</small><a href="#deal">同类需求 →</a></div>
+        </div>
+      </article>
+
+      <article class="card film-card reveal">
+        <div class="film-thumb" data-video="网页素材/个人网站视频/视频33.mp4" role="button" tabindex="0" aria-label="播放成片：AI 作品一眼假？3 招让画面有呼吸质感">
+          <img src="assets/work-6.png" alt="霓虹街头电影感横版封面" loading="lazy">
+          <span class="film-play" aria-hidden="true"></span>
+        </div>
+        <div class="film-body">
+          <div class="film-tags"><span class="pill">电影感</span><span class="pill gray">质感</span></div>
+          <h4>AI 作品一眼假？3 招让画面有呼吸质感</h4>
+          <p class="film-brief">解决 AI 画面「太干净、像渲染图」的通病：真实感不来自分辨率，来自不完美。</p>
+          <ul class="film-points">
+            <li>加手持微抖与浅景深，让画面轻微「不听话」</li>
+            <li>在光里放烟雾 / 尘埃，让光有形状、有厚度</li>
+            <li>声音先行：环境音与呼吸感先铺，再按声音剪画面</li>
+          </ul>
+          <p class="film-reuse"><b>可复用：</b>「抖动 + 介质 + 声音」三件套，任何题材都能加真实感。</p>
+          <div class="film-foot"><small>FILM 06 · CINEMATIC TEXTURE · 16:9</small><a href="#deal">同类需求 →</a></div>
+        </div>
+      </article>
+
+    </div>
+    <p class="note">片单说明：以上为 6 支精选，另有 6 支在库（产品演示、口播、花絮等），需要完整片单可邮件索取。视频为本地母版文件，体积较大，首次播放可能需要缓冲。</p>
+  </section>
+
+  <!-- 03 制作方法 -->
+  <section class="pipe" id="method">
+    <div class="label">03 / HOW A FILM GETS MADE</div>
+    <h2>从一句话到成片</h2>
+    <p class="sub-en">制作流水线 / Production Pipeline</p>
+    <p class="sec-desc">五步固定链路。每一步都有明确的交付物，所以返工发生在「改哪一步」，而不是「全部重做」。</p>
+
+    <div class="pipe-grid">
+      <div class="pipe-card reveal"><div class="n">01</div><div class="en">Brief</div><h4>命题</h4><p>一句话说清：给谁看、看完做什么、投在哪。这一步定不下来，后面全是浪费。</p></div>
+      <div class="pipe-card reveal"><div class="n">02</div><div class="en">Shot List</div><h4>脚本与分镜</h4><p>12 镜内解决信息密度，每镜只承担一个任务：钩子、证据或情绪。</p></div>
+      <div class="pipe-card reveal"><div class="n">03</div><div class="en">Generate</div><h4>生成</h4><p>图生视频为主；人物与产品用参考图锁一致性，风格统一后再放量。</p></div>
+      <div class="pipe-card reveal"><div class="n">04</div><div class="en">Sound</div><h4>声音与节奏</h4><p>配音与环境音先铺，画面跟着声音剪——节奏由声音定，返工最少。</p></div>
+      <div class="pipe-card reveal"><div class="n">05</div><div class="en">Deliver</div><h4>校准与交付</h4><p>人工校准品牌调性，AI 产出不直接上线；一次输出横版、竖版、方版三套。</p></div>
+    </div>
+
+    <div class="decision reveal">
+      <h4>三个关键取舍</h4>
+      <p class="dh">DECISIONS · 放弃了什么，比做了什么更能说明判断</p>
+      <details>
+        <summary>为什么人物不用纯文生视频？</summary>
+        <p>一致性不可控。同一个人在三镜里换脸，返工成本远高于省下的那点时间。<b>做法：</b>人物一律走「参考图 + 图生视频」，宁可慢一点，也要保证第 3 镜还是第 1 镜那个人。</p>
+      </details>
+      <details>
+        <summary>为什么保留人工校准环节？</summary>
+        <p>AI 能给出 80 分的画面，但品牌调性、合规表述、卖点优先级它判断不了。<b>做法：</b>把校准写成 checklist（品牌色、禁用语、产品占比、落版信息），每支片过一遍再交付。</p>
+      </details>
+      <details>
+        <summary>为什么先做声音再剪画面？</summary>
+        <p>先从画面剪、再配音，节奏会被画面带着走，一句旁白要配三个镜头。反过来，声音定了，画面只需要填满时间轴。<b>结果：</b>单条剪辑时间少了一半。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 04 能力与工具 -->
+  <section class="dark" id="skills">
+    <div class="label">04 / CAPABILITY & TOOLKIT</div>
+    <h2>能力与工具</h2>
+    <p class="sub-en">专业能力 / Craft</p>
+    <p class="sec-desc">从生成到后期打通整条链路——不是会用某个模型，而是知道哪一步该用哪个模型。</p>
+    <div class="tool-grid">
+      <div>
+        <span class="pill gray" style="background:#222633;color:#aeb4bf">制作能力 / SKILLS</span>
+        <div class="skill-row" style="margin-top:14px"><div class="top"><span>提示词工程</span><span>95%</span></div><div class="bar"><i style="width:95%"></i></div></div>
+        <div class="skill-row"><div class="top"><span>分镜与镜头调度</span><span>92%</span></div><div class="bar"><i style="width:92%"></i></div></div>
+        <div class="skill-row"><div class="top"><span>角色一致性控制</span><span>90%</span></div><div class="bar"><i style="width:90%"></i></div></div>
+        <div class="skill-row"><div class="top"><span>剪辑与节奏</span><span>88%</span></div><div class="bar"><i style="width:88%"></i></div></div>
+        <div class="skill-row"><div class="top"><span>批量生产与自动化</span><span>86%</span></div><div class="bar"><i style="width:86%"></i></div></div>
+        <div class="skill-row"><div class="top"><span>声音设计与配音</span><span>80%</span></div><div class="bar"><i style="width:80%"></i></div></div>
+        <p class="note">熟练度按「能否独立交付」标定，不是按使用年限。</p>
+      </div>
+      <div>
+        <span class="pill gray" style="background:#222633;color:#aeb4bf">核心能力 / CAPABILITIES</span>
+        <div class="cap-list" style="margin-top:12px">
+          <div class="cap-item"><span class="ic">S</span><div><strong>分镜与镜头调度</strong><small>Shot design · Camera motion</small></div><span class="bg">高级</span></div>
+          <div class="cap-item"><span class="ic">C</span><div><strong>角色一致性控制</strong><small>Character consistency</small></div><span class="bg">高级</span></div>
+          <div class="cap-item"><span class="ic">A</span><div><strong>一键成片工作流</strong><small>Automation pipeline</small></div><span class="bg g">熟练</span></div>
+          <div class="cap-item"><span class="ic">V</span><div><strong>AI 配音与音画同步</strong><small>Voice &amp; sound sync</small></div><span class="bg g">熟练</span></div>
+        </div>
+        <span class="pill gray" style="background:#222633;color:#aeb4bf;margin-top:18px;display:inline-flex">工具集 / TOOLBOX</span>
+        <div class="tool-tags">
+          <span>Midjourney</span><span>Stable Diffusion</span><span>Runway</span><span>可灵 Kling</span><span>Pika</span>
+          <span>Seedance</span><span>即梦</span><span>CapCut</span><span>Premiere</span><span>After Effects</span>
+          <span>ElevenLabs</span><span>Photoshop</span><span>Figma</span>
+        </div>
+        <p class="note">以上工具均在成片中有实际使用痕迹，不是清单式罗列。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 数据 -->
+  <section class="metrics" id="numbers">
+    <div class="label">05 / IMPACT IN NUMBERS</div>
+    <h2>数据成果</h2>
+    <p class="sub-en">可量化的创作效率 / Growth in Numbers</p>
+    <p class="sec-desc">三张主卡讲最硬的结果，下面一条小指标带补充证据；口径写清，可复核。</p>
+    <div class="metric-grid">
+      <div class="metric reveal"><div class="num">+120<small>%</small></div><h4>短视频月产出</h4><p>模板化分镜 + 批量生成，10 条/月 → 22 条/月</p></div>
+      <div class="metric reveal"><div class="num">-80<small>%</small></div><h4>制作周期</h4><p>原需 5 天的拍摄项目，AI 工作流 1 天出初版</p></div>
+      <div class="metric reveal"><div class="num">+60<small>%</small></div><h4>复购与转介绍</h4><p>风格稳定 + 交付准时，六成合作转为长期内容服务</p></div>
+    </div>
+    <div class="metric-strip">
+      <div><b>12 支</b><span>在库成片（精选 6）</span></div>
+      <div><b>1 天</b><span>单条初版交付</span></div>
+      <div><b>4 类</b><span>题材覆盖</span></div>
+      <div><b>3 套</b><span>尺寸一次输出</span></div>
+    </div>
+    <p class="note">口径说明：产出与周期为个人项目内统计（2025–2026），对比基准是纯实拍流程；复购与转介绍按合作客户回访统计。数据仅供能力参考，不构成效果承诺。</p>
+  </section>
+
+  <!-- 06 合作与交付 -->
+  <section class="deal" id="deal">
+    <div class="label">06 / WORK WITH ME</div>
+    <h2>适合的合作与交付</h2>
+    <p class="sub-en">服务范围 / What You Get</p>
+    <p class="sec-desc">四类常见需求，交付物与周期都写清楚——不用先聊三轮才知道能拿到什么。</p>
+
+    <div class="deal-grid">
+      <div class="card deal-card reveal">
+        <div class="ic">01</div>
+        <h4>品牌 / 产品短片</h4>
+        <p class="who">适合：上新、投放素材、详情页视频</p>
+        <ul><li>15–30s 主片 1 支</li><li>横 / 竖 / 方 3 版尺寸</li><li>封面图 3 张</li><li>2 轮修改</li></ul>
+        <div class="kv"><span>周期</span><b>3–5 天</b></div>
+        <div class="kv"><span>前置</span><b>产品图 / 卖点清单</b></div>
+      </div>
+      <div class="card deal-card reveal">
+        <div class="ic">02</div>
+        <h4>AI 写真 / IP 形象</h4>
+        <p class="who">适合：个人 IP、品牌形象、社媒套图</p>
+        <ul><li>20 张同风格套图</li><li>1 支 15s 花絮短片</li><li>角色参考集（可续用）</li><li>2 轮微调</li></ul>
+        <div class="kv"><span>周期</span><b>1–2 天</b></div>
+        <div class="kv"><span>前置</span><b>3–5 张本人参考照</b></div>
+      </div>
+      <div class="card deal-card reveal">
+        <div class="ic">03</div>
+        <h4>产品演示 / 口播</h4>
+        <p class="who">适合：功能讲解、教程、批量知识内容</p>
+        <ul><li>数字人口播成片</li><li>字幕包装与节奏剪辑</li><li>可替换脚本的模板</li><li>1 轮修改</li></ul>
+        <div class="kv"><span>周期</span><b>1 天 / 条</b></div>
+        <div class="kv"><span>前置</span><b>脚本或要点</b></div>
+      </div>
+      <div class="card deal-card reveal">
+        <div class="ic">04</div>
+        <h4>内容流水线搭建</h4>
+        <p class="who">适合：团队要稳定出片，而不只是买一支片</p>
+        <ul><li>风格卡与提示词模板</li><li>5 步 SOP 文档</li><li>1 次团队交付培训</li><li>2 周答疑</li></ul>
+        <div class="kv"><span>周期</span><b>1–2 周</b></div>
+        <div class="kv"><span>前置</span><b>现有素材与账号</b></div>
+      </div>
+    </div>
+
+    <div class="subhead">一次合作怎么走 <span>四步，每一步都有可确认的产物，不做黑箱</span></div>
+    <div class="pipe-grid four">
+      <div class="pipe-card reveal"><div class="n">A</div><div class="en">Align</div><h4>对齐命题</h4><p>确认受众、平台、时长与核心卖点，输出一句话 Brief。</p></div>
+      <div class="pipe-card reveal"><div class="n">B</div><div class="en">Pitch</div><h4>分镜提案</h4><p>给 12 镜脚本与 3 张风格参考，确认后进入制作。</p></div>
+      <div class="pipe-card reveal"><div class="n">C</div><div class="en">Cut</div><h4>初版与修改</h4><p>1 天出初版，按轮次修改，不无限返工。</p></div>
+      <div class="pipe-card reveal"><div class="n">D</div><div class="en">Deliver</div><h4>多尺寸交付</h4><p>横竖方三版 + 封面 + 母版文件，直接可投。</p></div>
+    </div>
+    <p class="note">排期以常规工作量为准，含 2 轮修改；紧急项目可压缩到 24 小时出初版（另计）。具体报价按题材、时长与授权范围单独沟通。</p>
+  </section>
+
+  <!-- 07 FAQ -->
+  <section class="faq" id="faq">
+    <div class="label">07 / FAQ</div>
+    <h2>常被问到的四件事</h2>
+    <p class="sub-en">边界与说明 / Boundaries</p>
+    <p class="sec-desc">把限制先说清楚，比事后解释更省时间。</p>
+    <div class="faq-list">
+      <details class="reveal">
+        <summary>AI 真能做到「同一个人」吗？</summary>
+        <p>可以，但有边界。同一角色在不同镜头间保持一致，靠的是参考图集 + 固定描述词 + 单变量替换；一旦换机位、换光线幅度过大，就需要重新校准。我的做法是：分镜阶段就把「同一角色出现在哪几镜」标出来，同组镜头一次生成，避免跨批次拼接。</p>
+      </details>
+      <details class="reveal">
+        <summary>成片能商用吗？</summary>
+        <p>取决于模型条款与素材来源。商用项目我会单独确认：模型是否允许商用、参考图是否有授权、人物形象是否涉及肖像权。需要商用授权说明的，会在交付时一并给出。</p>
+      </details>
+      <details class="reveal">
+        <summary>会改几次？改不动怎么办？</summary>
+        <p>常规含 2 轮修改，修改范围是「同一命题内的调整」（节奏、配色、字幕、镜头替换）。如果要换命题或换风格方向，属于重做，会重新排期。这也是为什么第一步要把 Brief 定死。</p>
+      </details>
+      <details class="reveal">
+        <summary>为什么有些片子是 MOV、页面还要提示用 Safari？</summary>
+        <p>母版按剪辑软件导出习惯保留了 MOV（画质优先）。浏览器对 MOV 的支持不统一，Safari 最稳，Chrome 对 H.264 编码的 MOV 也能播。若要做对外投放，会另外导出 MP4 版本。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 08 联系 -->
+  <section class="contact" id="contact">
+    <div class="label">08 / LET'S TALK</div>
+    <h2>拍一支，<span class="blue">先聊聊。</span></h2>
+    <p class="sub">品牌短片、IP 形象、产品演示，或者一整套内容流水线——说清命题和截止时间，我会在 24 小时内回复，并给一个可执行的分镜方向。</p>
+    <div class="contact-grid">
+      <button class="contact-card" type="button" data-open="mail">
+        <span class="ic">@</span><span><small>EMAIL</small><b>1211183361@qq.com</b></span><span class="arrow">↗</span>
+      </button>
+      <button class="contact-card" type="button" data-open="qr">
+        <span class="ic">We</span><span><small>WECHAT</small><b>扫码添加 · 点击查看二维码</b></span><span class="arrow">↗</span>
+      </button>
+      <a class="contact-card" href="index.html">
+        <span class="ic">PM</span><span><small>产品作品集</small><b>跨境独立站 · 营销 · 用户 · 数据</b></span><span class="arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="pager">
+    <a href="index.html"><small>← 返回</small><b>产品经理作品集 · 主站</b></a>
+    <a href="index.html#cases"><small>下一篇 →</small><b>精选案例 · 独立站整站改版</b></a>
+  </div>
+
+  <div class="foot">
+    <div><a href="#films">精选成片</a><a href="#method">制作方法</a><a href="#deal">合作</a><a href="index.html">返回主站</a></div>
+    <div>© 2026 Andrea · AI 短视频作品集 · 12 支在库 / 6 支精选</div>
+  </div>
+
+</div>
+
+<!-- 微信二维码弹窗 -->
+<div class="modal-mask" id="qrModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="modal">
+    <button class="modal-close" type="button" id="qrClose" aria-label="关闭">×</button>
+    <h3 id="qrTitle">加个微信</h3>
+    <p class="modal-sub">扫码添加，备注「短片」即可。</p>
+    <div class="modal-body">
+      <div class="qr-box">
+        <svg id="qrSvg" viewBox="0 0 100 100" shape-rendering="crispEdges" role="img" aria-label="微信二维码占位"></svg>
+        <small>二维码占位<br>上线前请替换为真实二维码</small>
+      </div>
+      <div class="contact-list">
+        <div class="contact-item">
+          <b>邮箱</b>
+          <div class="val">1211183361@qq.com</div>
+          <button class="btn primary sm" type="button" id="copyBtn" style="margin-top:8px">复制邮箱</button>
+        </div>
+        <div class="contact-item">
+          <b>回复时间</b>
+          <div class="val">24 小时内</div>
+        </div>
+      </div>
+    </div>
+    <p class="modal-note">说明：二维码为视觉占位（不可扫描），请把真实微信二维码替换到 .qr-box 内；邮箱为页面明示联系方式。</p>
+  </div>
+</div>
+
+<!-- 视频灯箱 -->
+<div class="video-mask" id="videoMask" aria-hidden="true" role="dialog" aria-modal="true" aria-label="视频播放">
+  <div class="video-dialog">
+    <button class="video-close" type="button" id="videoClose" aria-label="关闭视频">×</button>
+    <video controls playsinline preload="metadata"></video>
+    <p class="video-tip">点击遮罩或按 Esc 关闭 · 母版为 MOV，Safari 兼容最佳</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+
+  /* ---------- 滚动淡入 ---------- */
+  var rv = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.1, rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else {
+    rv.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- 导航高亮 ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[id], header[id]'));
+  function updateActive(){
+    var pos = window.scrollY + 140, cur = 'top';
+    sections.forEach(function(s){ if (s.offsetTop <= pos) cur = s.id; });
+    links.forEach(function(l){
+      var href = l.getAttribute('href');
+      l.classList.toggle('active', href === '#' + cur || (cur === 'top' && href === '#top'));
+    });
+  }
+  window.addEventListener('scroll', updateActive, {passive:true});
+  updateActive();
+
+  /* ---------- 技能条 ---------- */
+  if (typeof IntersectionObserver !== 'undefined') {
+    var skillSec = document.getElementById('skills');
+    if (skillSec) {
+      var io2 = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io2.unobserve(e.target); } });
+      }, {threshold:.25});
+      io2.observe(skillSec);
+    }
+  }
+
+  /* ---------- 视频灯箱 ---------- */
+  var mask = document.getElementById('videoMask');
+  var mv = mask.querySelector('video');
+  function openVideo(src){
+    mv.src = src;
+    mask.classList.add('open');
+    mask.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    var p = mv.play(); if (p && p.catch) p.catch(function(){});
+  }
+  function closeVideo(){
+    mask.classList.remove('open');
+    mask.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    mv.pause(); mv.removeAttribute('src'); mv.load();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.film-thumb[data-video]'), function(t){
+    t.addEventListener('click', function(){ openVideo(t.getAttribute('data-video')); });
+    t.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVideo(t.getAttribute('data-video')); }
+    });
+  });
+  document.getElementById('videoClose').addEventListener('click', closeVideo);
+  mask.addEventListener('click', function(e){ if (e.target === mask) closeVideo(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && mask.classList.contains('open')) closeVideo(); });
+
+  /* ---------- 首屏轮播 ---------- */
+  var reel = document.getElementById('reel');
+  if (reel) {
+    var slides = Array.prototype.slice.call(reel.querySelectorAll('.reel-slide'));
+    var dots = Array.prototype.slice.call(reel.querySelectorAll('.reel-dot'));
+    var rTitle = document.getElementById('reelTitle');
+    var rEyebrow = document.getElementById('reelEyebrow');
+    var data = [
+      {src:'网页素材/个人网站视频/视频33.mp4', eb:'01 / 03 · AI CINEMATIC', t:'呼吸质感电影短片'},
+      {src:'网页素材/个人网站视频/视频44.mov', eb:'02 / 03 · AI COMMERCIAL', t:'零成本爆款产品广告'},
+      {src:'网页素材/个人网站视频/视频55.mov', eb:'03 / 03 · AI PORTRAIT', t:'个人风格 AI 写真集'}
+    ];
+    var idx = 0, timer = null;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(i){
+      idx = i;
+      slides.forEach(function(s,n){ s.classList.toggle('on', n === i); });
+      dots.forEach(function(d,n){ d.classList.toggle('on', n === i); });
+      rTitle.style.opacity = '0';
+      window.setTimeout(function(){
+        rEyebrow.textContent = data[i].eb;
+        rTitle.textContent = data[i].t;
+        rTitle.style.opacity = '1';
+      }, reduce ? 0 : 200);
+      reel.setAttribute('data-video', data[i].src);
+      reel.setAttribute('aria-label', '播放精选成片：' + data[i].t);
+    }
+    function start(){ if (!reduce && !timer) timer = window.setInterval(function(){ go((idx+1) % data.length); }, 4600); }
+    dots.forEach(function(d){
+      d.addEventListener('click', function(e){
+        e.stopPropagation();
+        go(Number(d.getAttribute('data-index')));
+        if (timer) { window.clearInterval(timer); timer = null; }
+        start();
+      });
+    });
+    reel.querySelector('.reel-dock').addEventListener('click', function(e){ e.stopPropagation(); });
+    reel.addEventListener('click', function(){ openVideo(reel.getAttribute('data-video')); });
+    reel.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVideo(reel.getAttribute('data-video')); }
+    });
+    start();
+  }
+
+  /* ---------- 联系弹窗 ---------- */
+  var qr = document.getElementById('qrModal');
+  var qrClose = document.getElementById('qrClose');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function(btn){
+    btn.addEventListener('click', function(){
+      if (btn.getAttribute('data-open') === 'mail') {
+        window.location.href = 'mailto:1211183361@qq.com?subject=短片合作';
+        return;
+      }
+      qr.classList.add('open');
+      qr.setAttribute('aria-hidden','false');
+    });
+  });
+  qrClose.addEventListener('click', function(){ qr.classList.remove('open'); qr.setAttribute('aria-hidden','true'); });
+  qr.addEventListener('click', function(e){ if (e.target === qr) { qr.classList.remove('open'); qr.setAttribute('aria-hidden','true'); } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { qr.classList.remove('open'); qr.setAttribute('aria-hidden','true'); } });
+
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var text = '1211183361@qq.com';
+    function done(){ copyBtn.textContent = '已复制 ✓'; setTimeout(function(){ copyBtn.textContent = '复制邮箱'; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function(){ done(); });
+    } else {
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) { copyBtn.textContent = '请手动复制'; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- 二维码占位图形 ---------- */
+  var svg = document.getElementById('qrSvg');
+  if (svg) {
+    var ns = 'http://www.w3.org/2000/svg';
+    function rect(x,y,w,h,f){
+      var r = document.createElementNS(ns,'rect');
+      r.setAttribute('x',x); r.setAttribute('y',y); r.setAttribute('width',w); r.setAttribute('height',h); r.setAttribute('fill',f);
+      svg.appendChild(r);
+    }
+    rect(0,0,100,100,'#fff');
+    [[2,2],[76,2],[2,76]].forEach(function(p){
+      rect(p[0],p[1],22,22,'#1b1b1b'); rect(p[0]+3,p[1]+3,16,16,'#fff'); rect(p[0]+6,p[1]+6,10,10,'#1b1b1b');
+    });
+    var seed = 7;
+    function rnd(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+    for (var y=2; y<98; y+=4) {
+      for (var x=2; x<98; x+=4) {
+        if ((x<26 && y<26) || (x>74 && y<26) || (x<26 && y>74)) continue;
+        if (rnd() > .52) rect(x,y,4,4,'#1b1b1b');
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>
